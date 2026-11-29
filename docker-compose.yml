@@ -1,0 +1,33 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: protocool-backend
+    restart: unless-stopped
+    environment:
+      - PROTOCOOL_STORAGE_DIR=/data/storage
+      - PROTOCOOL_PROVIDER=${PROTOCOOL_PROVIDER:-demo}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    volumes:
+      - protocool_data:/data/storage
+    ports:
+      - "127.0.0.1:8001:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        BASE_PATH: ${NEXT_BASE_PATH:-}
+    container_name: protocool-frontend
+    restart: unless-stopped
+    environment:
+      - BACKEND_URL=http://backend:8000
+      - NEXT_BASE_PATH=${NEXT_BASE_PATH:-}
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:3001:3000"
+
+volumes:
+  protocool_data:
