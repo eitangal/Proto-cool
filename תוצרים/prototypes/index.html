@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CommitteeOS / Proto-cool — אבות טיפוס לפי סוגי משתמשים</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-text: #ffffff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --border-soft: #1f2937;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-text: #ffffff;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Heebo", "Rubik", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      inset-inline-start: 16px;
+      background: var(--primary);
+      color: var(--primary-text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      z-index: 999;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    .app-header {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      font-size: 0.85rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(29, 78, 216, 0.25);
+    }
+
+    .brand-sub {
+      margin: 6px 0 0;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: var(--primary-text);
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      width: fit-content;
+    }
+    .pill-blue { background: var(--primary-soft); color: var(--primary); }
+    .pill-green { background: var(--success-soft); color: var(--success); }
+    .pill-amber { background: var(--warning-soft); color: var(--warning); }
+    .pill-purple { background: var(--purple-soft); color: var(--purple); }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .feature-list {
+      margin: 0;
+      padding-inline-start: 20px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+    .feature-list li { margin-bottom: 5px; }
+
+    .architecture-strip {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .arch-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .arch-box strong { display: block; margin-bottom: 4px; font-size: 0.98rem; }
+    .arch-box span { font-size: 0.88rem; color: var(--text-muted); }
+
+    .trust-footer {
+      background: var(--success-soft);
+      border: 1px solid rgba(21, 128, 61, 0.25);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid-cards { grid-template-columns: 1fr; }
+      .arch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .arch-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip">דלג לתוכן הראשי</a>
+  <div class="container">
+    <header class="app-header">
+      <div>
+        <h1 class="brand-title">
+          <span>🏛️ CommitteeOS / Proto-cool</span>
+          <span class="brand-badge" data-i18n="badge">חבילת אבות טיפוס — כל סוגי המשתמשים</span>
+        </h1>
+        <p class="brand-sub" data-i18n="subtitle">
+          אבות טיפוס אינטראקטיביים מלאים מבוססי מפרט ה-UI/UX (ת"י 5568 AA, אפס אחזקת מידע BYO-Google, תמיכה דו-כובעית ועברית/אנגלית)
+        </p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-lang" type="button" class="btn">🌐 English</button>
+        <button id="btn-theme" type="button" class="btn">🌙 מצב כהה</button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <div class="grid-cards">
+        <!-- Card 1: Login Portal -->
+        <article class="card">
+          <div>
+            <span class="pill pill-purple" data-i18n="c1_pill">שער כניסה מאוחד • /login</span>
+            <h2 style="margin-top: 10px;" data-i18n="c1_title">1. פורטל כניסה ואימות (Login Portal)</h2>
+            <p style="margin-top: 6px;" data-i18n="c1_desc">
+              כניסה ללא סיסמה באמצעות קוד OTP חד-פעמי הנשלח מתיבת הדואר של היישוב (Tenant Gmail), כניסת OAuth + MFA למנהל מערכת, ובחירת ישות משפטית (דו-כובעיות).
+            </p>
+            <ul class="feature-list" style="margin-top: 12px;" data-i18n-list="c1_list">
+              <li>זרימת Email OTP בת 6 ספרות (10 דק' תוקף) עם בחירת תפקיד לדוגמה</li>
+              <li>איתור אוטומטי של חברי ועד כפולים (ועד מקומי מול אגודה שיתופית)</li>
+              <li>הודעת פרטיות סעיף 11 וחותמת ת"י 5568 AA</li>
+            </ul>
+          </div>
+          <div>
+            <a href="./login_portal.html" class="btn btn-primary" data-i18n="c1_cta">כניסה לפורטל ההתחברות ↗</a>
+          </div>
+        </article>
+
+        <!-- Card 2: System Admin Console -->
+        <article class="card">
+          <div>
+            <span class="pill pill-amber" data-i18n="c2_pill">פרסונה א׳ • מפעיל SaaS (/sys)</span>
+            <h2 style="margin-top: 10px;" data-i18n="c2_title">2. קונסולת מנהל מערכת (System Admin)</h2>
+            <p style="margin-top: 6px;" data-i18n="c2_desc">
+              ניהול מרכזי של יישובים ודיירים, אשף הקמת יישוב חדש (5 סוגי ישויות), סטודיו חבילות מיומנויות (Skill Packs), טלמטריה ללא תוכן (Zero-Content Lock) ודוחות תקנה 15.
+            </p>
+            <ul class="feature-list" style="margin-top: 12px;" data-i18n-list="c2_list">
+              <li>טבלת דיירים עם סטטוס סנכרון Drive/Gmail, מפתח BYOK ופעולות השעיה</li>
+              <li>אשף קליטה בן 3 שלבים + מטריצת שיוך חבילות מיומנויות</li>
+              <li>שולחן ציות לתקנה 15 ויומן אירועי אבטחה מיידיים לרשות להגנת הפרטיות</li>
+            </ul>
+          </div>
+          <div>
+            <a href="./system_admin_console.html" class="btn btn-primary" data-i18n="c2_cta">פתיחת קונסולת מנהל מערכת ↗</a>
+          </div>
+        </article>
+
+        <!-- Card 3: Tenant Admin Console -->
+        <article class="card">
+          <div>
+            <span class="pill pill-blue" data-i18n="c3_pill">פרסונה ב׳ • יו״ר / מזכיר / גזבר (/admin)</span>
+            <h2 style="margin-top: 10px;" data-i18n="c3_title">3. קונסולת ניהול יישוב (Tenant Admin)</h2>
+            <p style="margin-top: 6px;" data-i18n="c3_desc">
+              חיבור חשבון Google של הוועד (Retail Gmail או Workspace) ומפתח Gemini BYOK, ניהול הרשאות RBAC (כולל דלתיים סגורות), אולפן חוקי דואר וציות תיקון 13.
+            </p>
+            <ul class="feature-list" style="margin-top: 12px;" data-i18n-list="c3_list">
+              <li>מרכז חיבורים: Google Drive, Gmail ומודל gemini-4-hydrogen</li>
+              <li>אולפן דואר: תיבת OTP, כללי ארכיון נכנסים מ-Gmail ודיוור יוצא מוגן לשון הרע</li>
+              <li>פרופיל ציות (DPO, רכז נגישות, סעיף 11, שער AI לדלתיים סגורות) ויומן ביקורת</li>
+            </ul>
+          </div>
+          <div>
+            <a href="./tenant_admin_console.html" class="btn btn-primary" data-i18n="c3_cta">פתיחת קונסולת ניהול יישוב ↗</a>
+          </div>
+        </article>
+
+        <!-- Card 4: Tenant User App -->
+        <article class="card">
+          <div>
+            <span class="pill pill-green" data-i18n="c4_pill">פרסונה ג׳ • חברי ועד, מובילי תחום ומבקר (/app)</span>
+            <h2 style="margin-top: 10px;" data-i18n="c4_title">4. אפליקציית חבר הוועד — דסקטופ ומובייל (Tenant User)</h2>
+            <p style="margin-top: 6px;" data-i18n="c4_desc">
+              הרחבה מלאה של מערכת כפר מעש: מחליף כובעים ("ועד מקומי" / "אגודה"), דוחות לפי בקשה עם מנגנון מניעת לשון הרע, העלאה ישירה ל-Drive, סימולציית תפקידים ותצוגת מובייל ייעודית.
+            </p>
+            <ul class="feature-list" style="margin-top: 12px;" data-i18n-list="c4_list">
+              <li>6 לשוניות דסקטופ מלאות + תיבת התראות וצפייה במסמכי דלתיים סגורות לפי הרשאה</li>
+              <li>מצב מובייל (&lt;768px או כפתור תצוגה): עדכונים ראשונים, סרגל תחתון ודיווח שטח עם תמונה</li>
+              <li>ייצוא ל-Google Docs, PDF נגיש ושליחה במייל מתיבת היישוב</li>
+            </ul>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="./tenant_user_app.html" class="btn btn-primary" data-i18n="c4_cta">פתיחת אפליקציית המשתמש ↗</a>
+            <a href="./tenant_user_app.html#mobile" class="btn" data-i18n="c4_mobile">תצוגת מובייל ישירה 📱</a>
+          </div>
+        </article>
+      </div>
+
+      <section class="architecture-strip" aria-label="עקרונות מפתח">
+        <h2 style="margin:0; font-size:1.15rem;" data-i18n="arch_title">🧭 תאימות מפרט הארכיטקטורה וה-UI/UX (Phase 0)</h2>
+        <div class="arch-grid">
+          <div class="arch-box">
+            <strong data-i18n="a1_t">🔒 Zero-Custody (BYO-Google)</strong>
+            <span data-i18n="a1_d">כל המסמכים, האינדקסים, התמונות והדוחות נשמרים אך ורק ב-Google Drive של היישוב.</span>
+          </div>
+          <div class="arch-box">
+            <strong data-i18n="a2_t">🎭 שני כובעים, שני ספרים</strong>
+            <span data-i18n="a2_d">הפרדה מוחלטת בין ועד מקומי (גוף ציבורי) לאגודה שיתופית, עם מחליף ישות גלוי.</span>
+          </div>
+          <div class="arch-box">
+            <strong data-i18n="a3_t">⚖️ תיקון 13, לשון הרע ות"י 5568 AA</strong>
+            <span data-i18n="a3_d">מגבלות דלתיים סגורות, סריקת חייבים לפני שליחה, יידוע סעיף 11 ונגישות AA מלאה.</span>
+          </div>
+          <div class="arch-box">
+            <strong data-i18n="a4_t">📱 דסקטופ לקריאה, מובייל לשטח</strong>
+            <span data-i18n="a4_d">טבלאות מתקפלות לכרטיסים במובייל, עדכונים בראש המסך ודיווח שטח בלחיצה אחת.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="trust-footer">
+      <div>
+        <strong data-i18n="f1">🔒 מקור הנתונים:</strong>
+        <span data-i18n="f1_d">האבות-טיפוס מדגימים נתוני אמת מפרוטוקולי כפר מעש 2026 ומפרט `Plans and Knowlage/`.</span>
+      </div>
+      <div>
+        <a href="../kfar_maas_committee_os.html" class="btn" style="min-height:38px; padding:4px 12px;" data-i18n="legacy_link">אב-טיפוס שלב 0 (כפר מעש) ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const I18N = {
+        he: {
+          skip: 'דלג לתוכן הראשי',
+          badge: 'חבילת אבות טיפוס — כל סוגי המשתמשים',
+          subtitle: 'אבות טיפוס אינטראקטיביים מלאים מבוססי מפרט ה-UI/UX (ת"י 5568 AA, אפס אחזקת מידע BYO-Google, תמיכה דו-כובעית ועברית/אנגלית)',
+          c1_pill: 'שער כניסה מאוחד • /login',
+          c1_title: '1. פורטל כניסה ואימות (Login Portal)',
+          c1_desc: 'כניסה ללא סיסמה באמצעות קוד OTP חד-פעמי הנשלח מתיבת הדואר של היישוב (Tenant Gmail), כניסת OAuth + MFA למנהל מערכת, ובחירת ישות משפטית (דו-כובעיות).',
+          c1_list: ['זרימת Email OTP בת 6 ספרות (10 דק\' תוקף) עם בחירת תפקיד לדוגמה', 'איתור אוטומטי של חברי ועד כפולים (ועד מקומי מול אגודה שיתופית)', 'הודעת פרטיות סעיף 11 וחותמת ת"י 5568 AA'],
+          c1_cta: 'כניסה לפורטל ההתחברות ↗',
+          c2_pill: 'פרסונה א׳ • מפעיל SaaS (/sys)',
+          c2_title: '2. קונסולת מנהל מערכת (System Admin)',
+          c2_desc: 'ניהול מרכזי של יישובים ודיירים, אשף הקמת יישוב חדש (5 סוגי ישויות), סטודיו חבילות מיומנויות (Skill Packs), טלמטריה ללא תוכן (Zero-Content Lock) ודוחות תקנה 15.',
+          c2_list: ['טבלת דיירים עם סטטוס סנכרון Drive/Gmail, מפתח BYOK ופעולות השעיה', 'אשף קליטה בן 3 שלבים + מטריצת שיוך חבילות מיומנויות', 'שולחן ציות לתקנה 15 ויומן אירועי אבטחה מיידיים לרשות להגנת הפרטיות'],
+          c2_cta: 'פתיחת קונסולת מנהל מערכת ↗',
+          c3_pill: 'פרסונה ב׳ • יו״ר / מזכיר / גזבר (/admin)',
+          c3_title: '3. קונסולת ניהול יישוב (Tenant Admin)',
+          c3_desc: 'חיבור חשבון Google של הוועד (Retail Gmail או Workspace) ומפתח Gemini BYOK, ניהול הרשאות RBAC (כולל דלתיים סגורות), אולפן חוקי דואר וציות תיקון 13.',
+          c3_list: ['מרכז חיבורים: Google Drive, Gmail ומודל gemini-4-hydrogen', 'אולפן דואר: תיבת OTP, כללי ארכיון נכנסים מ-Gmail ודיוור יוצא מוגן לשון הרע', 'פרופיל ציות (DPO, רכז נגישות, סעיף 11, שער AI לדלתיים סגורות) ויומן ביקורת'],
+          c3_cta: 'פתיחת קונסולת ניהול יישוב ↗',
+          c4_pill: 'פרסונה ג׳ • חברי ועד, מובילי תחום ומבקר (/app)',
+          c4_title: '4. אפליקציית חבר הוועד — דסקטופ ומובייל (Tenant User)',
+          c4_desc: 'הרחבה מלאה של מערכת כפר מעש: מחליף כובעים ("ועד מקומי" / "אגודה"), דוחות לפי בקשה עם מנגנון מניעת לשון הרע, העלאה ישירה ל-Drive, סימולציית תפקידים ותצוגת מובייל ייעודית.',
+          c4_list: ['6 לשוניות דסקטופ מלאות + תיבת התראות וצפייה במסמכי דלתיים סגורות לפי הרשאה', 'מצב מובייל (<768px או כפתור תצוגה): עדכונים ראשונים, סרגל תחתון ודיווח שטח עם תמונה', 'ייצוא ל-Google Docs, PDF נגיש ושליחה במייל מתיבת היישוב'],
+          c4_cta: 'פתיחת אפליקציית המשתמש ↗',
+          c4_mobile: 'תצוגת מובייל ישירה 📱',
+          arch_title: '🧭 תאימות מפרט הארכיטקטורה וה-UI/UX (Phase 0)',
+          a1_t: '🔒 Zero-Custody (BYO-Google)',
+          a1_d: 'כל המסמכים, האינדקסים, התמונות והדוחות נשמרים אך ורק ב-Google Drive של היישוב.',
+          a2_t: '🎭 שני כובעים, שני ספרים',
+          a2_d: 'הפרדה מוחלטת בין ועד מקומי (גוף ציבורי) לאגודה שיתופית, עם מחליף ישות גלוי.',
+          a3_t: '⚖️ תיקון 13, לשון הרע ות"י 5568 AA',
+          a3_d: 'מגבלות דלתיים סגורות, סריקת חייבים לפני שליחה, יידוע סעיף 11 ונגישות AA מלאה.',
+          a4_t: '📱 דסקטופ לקריאה, מובייל לשטח',
+          a4_d: 'טבלאות מתקפלות לכרטיסים במובייל, עדכונים בראש המסך ודיווח שטח בלחיצה אחת.',
+          f1: '🔒 מקור הנתונים:',
+          f1_d: 'האבות-טיפוס מדגימים נתוני אמת מפרוטוקולי כפר מעש 2026 ומפרט Plans and Knowlage/.',
+          legacy_link: 'אב-טיפוס שלב 0 (כפר מעש) ↗',
+          langBtn: '🌐 English',
+          themeDark: '🌙 מצב כהה',
+          themeLight: '☀️ מצב בהיר'
+        },
+        en: {
+          skip: 'Skip to main content',
+          badge: 'Prototype Suite — All User Personas',
+          subtitle: 'Interactive HTML prototypes implementing the UI/UX specification (IS 5568 AA, Zero-Custody BYO-Google, Two-Hats isolation, Hebrew RTL / English LTR)',
+          c1_pill: 'Unified Auth Entry • /login',
+          c1_title: '1. Login & OTP Portal (/login)',
+          c1_desc: 'Passwordless 6-digit Email OTP sent via the tenant’s own Gmail mailbox, System Admin OAuth + MFA login, and Dual-Hat legal entity selection.',
+          c1_list: ['6-digit Email OTP flow (10-min TTL) with persona quick-fill presets', 'Automatic dual-membership detection (Local Committee vs. Cooperative Association)', 'Section 11 Privacy Notice & IS 5568 AA accessibility badge'],
+          c1_cta: 'Open Login Portal ↗',
+          c2_pill: 'Persona A • SaaS Operator (/sys)',
+          c2_title: '2. System Admin Console (/sys)',
+          c2_desc: 'Centralized tenant management, 3-step onboarding wizard (5 legal entity types), System Skill Pack Studio, Zero-Content usage telemetry, and Reg. 15 compliance desk.',
+          c2_list: ['Tenants table with Drive/Gmail sync health, BYOK/Fallback policy & suspension controls', 'Onboarding Wizard + Skill Pack Assignment Matrix', 'Annual Reg. 15 Compliance Report generator & PPA immediate breach log'],
+          c2_cta: 'Open System Admin Console ↗',
+          c3_pill: 'Persona B • Chair / Secretary / Treasurer (/admin)',
+          c3_title: '3. Tenant Admin Console (/admin)',
+          c3_desc: 'Connect the committee Google Account (Retail Gmail or Workspace) and Gemini BYOK key, manage Closed-Door RBAC, Email Routing Studio, Custom Skills, and Amendment 13 compliance.',
+          c3_list: ['Connections Hub: Google Drive root, Gmail & gemini-4-hydrogen BYOK test', 'Email Studio: OTP Mailbox, Inbound Gmail Archive Rules & Outbound Anti-Defamation Guardrail', 'Compliance Profile (DPO, Accessibility Coordinator, Sec. 11, Closed-Door AI Gate) & Audit Logs'],
+          c3_cta: 'Open Tenant Admin Console ↗',
+          c4_pill: 'Persona C • Committee Members, Domain Leads & Auditor (/app)',
+          c4_title: '4. Tenant User App — Desktop & Mobile (/app)',
+          c4_desc: 'Full CommitteeOS experience: Dual-Hat Entity Switcher, Reports by Request with Anti-Defamation pre-send check, Direct Drive Upload, Role preview, and dedicated Mobile Field UI.',
+          c4_list: ['6 Desktop tabs + Notifications Inbox & Closed-Door sensitivity controls', 'Mobile mode (<768px or toggle): Updates-first feed, 4-button thumb bar & Field Report photo composer', 'Save to Google Docs, Accessible PDF export & Email to Committee'],
+          c4_cta: 'Open Tenant User App ↗',
+          c4_mobile: 'Direct Mobile Preview 📱',
+          arch_title: '🧭 Architecture & UI/UX Spec Alignment (Phase 0)',
+          a1_t: '🔒 Zero-Custody (BYO-Google)',
+          a1_d: '100% of documents, indexes, photos and reports live exclusively in the tenant’s Google Drive.',
+          a2_t: '🎭 Two Hats, Two Books',
+          a2_d: 'Strict isolation between Local Committee (public body) and Cooperative Association with visible switcher.',
+          a3_t: '⚖️ Amendment 13, Anti-Defamation & IS 5568 AA',
+          a3_d: 'Closed-door RBAC, debtor-shaming guardrail, Sec. 11 privacy notice and WCAG 2.0 AA accessibility.',
+          a4_t: '📱 Desktop for Deep Work, Mobile for Field',
+          a4_d: 'Tables convert to stacked cards on mobile with Updates-first ordering and one-tap field reports.',
+          f1: '🔒 Data Grounding:',
+          f1_d: 'Prototypes use real Kfar Maas 2026 protocol data and Plans and Knowlage/ specs.',
+          legacy_link: 'Phase 0 Prototype (Kfar Maas) ↗',
+          langBtn: '🌐 עברית',
+          themeDark: '🌙 Dark Mode',
+          themeLight: '☀️ Light Mode'
+        }
+      };
+
+      let lang = 'he';
+      let theme = 'light';
+
+      function applyLang() {
+        const d = I18N[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (d[k]) el.textContent = d[k];
+        });
+        document.querySelectorAll('[data-i18n-list]').forEach(ul => {
+          const k = ul.getAttribute('data-i18n-list');
+          if (d[k]) ul.innerHTML = d[k].map(item => `<li>${item}</li>`).join('');
+        });
+        document.getElementById('btn-lang').textContent = d.langBtn;
+        document.getElementById('btn-theme').textContent = theme === 'light' ? d.themeDark : d.themeLight;
+      }
+
+      document.getElementById('btn-lang').addEventListener('click', () => {
+        lang = lang === 'he' ? 'en' : 'he';
+        applyLang();
+      });
+
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        theme = theme === 'light' ? 'dark' : 'light';
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        applyLang();
+      });
+    })();
+  </script>
+</body>
+</html>

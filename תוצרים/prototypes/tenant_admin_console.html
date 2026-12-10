@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CommitteeOS — קונסולת ניהול יישוב (/admin)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-text: #ffffff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --purple: #6d28d9;
+      --purple-soft: #f5f3ff;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --border-soft: #1f2937;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-text: #ffffff;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Heebo", "Rubik", Arial, sans-serif;
+      font-size: 16.5px; line-height: 1.58; -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--primary); outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute; top: -100px; inset-inline-start: 16px;
+      background: var(--primary); color: var(--primary-text);
+      padding: 10px 16px; border-radius: 10px; z-index: 999; font-weight: 700; text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .container { max-width: 1320px; margin: 0 auto; padding: 18px 20px 48px; }
+
+    .app-header {
+      background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius);
+      padding: 18px 22px; box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      margin-bottom: 16px;
+    }
+    .brand-title { margin: 0; font-size: 1.38rem; font-weight: 800; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-badge {
+      font-size: 0.84rem; font-weight: 700; background: var(--primary-soft); color: var(--primary);
+      padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(29, 78, 216, 0.25);
+    }
+    .entity-select {
+      min-height: 44px; padding: 6px 12px; border-radius: 10px;
+      border: 2px solid var(--primary); background: var(--primary-soft); color: var(--primary); font-weight: 800;
+    }
+    .brand-sub { margin: 4px 0 0; font-size: 0.94rem; color: var(--text-muted); }
+
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 8px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      font-weight: 600; font-size: 0.92rem; cursor: pointer; text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .btn-primary { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--primary-text); }
+    .btn-sm { min-height: 38px; padding: 5px 10px; font-size: 0.85rem; }
+
+    .nav-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; background: var(--surface);
+      border: 1px solid var(--border-soft); border-radius: var(--radius); padding: 8px;
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .nav-tab {
+      flex: 1 1 auto; min-height: 46px; padding: 10px 14px; border-radius: 10px; border: none;
+      background: transparent; color: var(--text-muted); font-weight: 700; font-size: 0.95rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
+    }
+    .nav-tab:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-tab.active { background: var(--primary); color: var(--primary-text); box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25); }
+
+    .sub-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .sub-tab {
+      min-height: 44px; padding: 8px 16px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+    .sub-tab.active { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .sub-panel { display: none; }
+    .sub-panel.active { display: block; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border-soft);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .card-title {
+      margin: 0 0 12px; font-size: 1.15rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; white-space: nowrap;
+    }
+    .pill-blue { background: var(--primary-soft); color: var(--primary); }
+    .pill-green { background: var(--success-soft); color: var(--success); }
+    .pill-amber { background: var(--warning-soft); color: var(--warning); }
+    .pill-red { background: var(--danger-soft); color: var(--danger); }
+    .pill-purple { background: var(--purple-soft); color: var(--purple); }
+
+    .field-label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 5px; }
+    .input-control {
+      min-height: 44px; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text); width: 100%;
+    }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table.clean-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    table.clean-table th {
+      background: var(--surface-alt); text-align: start; padding: 10px;
+      border-bottom: 2px solid var(--border); font-weight: 800; white-space: nowrap;
+    }
+    table.clean-table td { padding: 10px; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+    table.clean-table tr:hover td { background: var(--surface-alt); }
+
+    .mobile-cards-list { display: none; }
+    .mobile-data-card {
+      background: var(--surface-alt); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px;
+    }
+
+    .folder-tree {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.86rem; background: var(--surface-alt); padding: 12px 14px;
+      border-radius: 10px; border: 1px solid var(--border-soft); direction: ltr; text-align: left;
+      white-space: pre-line;
+    }
+
+    .trust-footer {
+      margin-top: 24px; background: var(--success-soft); border: 1px solid rgba(21, 128, 61, 0.25);
+      border-radius: var(--radius); padding: 16px 20px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 12px; font-size: 0.92rem;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1023px) {
+      .grid-2, .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 767px) {
+      .table-wrap { display: none; }
+      .mobile-cards-list { display: flex; flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
+
+  <div class="container">
+    <header class="app-header">
+      <div>
+        <h1 class="brand-title">
+          <span>⚙️ ניהול יישוב — Tenant Admin</span>
+          <select id="entity-switcher" class="entity-select" aria-label="מחליף כובע משפטי">
+            <option value="vaad">🏡 ועד מקומי כפר מעש (גוף ציבורי)</option>
+            <option value="aguda">🌾 אגודה שיתופית כפר מעש (תאגיד פרטי)</option>
+          </select>
+          <span class="brand-badge" id="sec-level-badge">רמת אבטחה: בינונית (נעול בדין)</span>
+        </h1>
+        <p class="brand-sub" id="entity-sub">
+          חיבור Google Drive ו-Gmail, מפתח Gemini BYOK, הרשאות RBAC ודלתיים סגורות, כללי דואר וציות תיקון 13
+        </p>
+      </div>
+      <div class="header-actions">
+        <a href="./tenant_user_app.html" class="btn btn-primary">👤 מעבר לאפליקציית הוועד (/app)</a>
+        <a href="./index.html" class="btn">🏠 אבות-טיפוס</a>
+        <button id="btn-lang" type="button" class="btn">🌐 English</button>
+        <button id="btn-theme" type="button" class="btn">🌙 מצב כהה</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" aria-label="תפריט ניהול יישוב">
+      <button class="nav-tab active" data-tab="connections">🔌 חיבורי Google ו-Gemini</button>
+      <button class="nav-tab" data-tab="users">👥 משתמשים, תפקידים ודלתיים סגורות</button>
+      <button class="nav-tab" data-tab="email">✉️ אולפן דואר וחוקי Gmail</button>
+      <button class="nav-tab" data-tab="skills">🧩 מיומנויות ומצפן שנתי</button>
+      <button class="nav-tab" data-tab="compliance">⚖️ ציות תיקון 13 ויומן ביקורת</button>
+    </nav>
+
+    <main id="main-content">
+      <!-- TAB 1: CONNECTIONS HUB -->
+      <section id="tab-connections" class="tab-panel active">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>☁️ חשבון Google של היישוב (Drive + Gmail)</span>
+              <span class="pill pill-green" id="google-status-pill">● מחובר (Retail Gmail)</span>
+            </div>
+            <div style="background:var(--surface-alt); padding:14px; border-radius:10px; border:1px solid var(--border-soft); margin-bottom:14px;">
+              <div><strong>חשבון מחובר:</strong> <code dir="ltr" id="connected-email">vaad.kfarmaas@gmail.com</code></div>
+              <div style="margin-top:4px;"><strong>סנכרון אינדקס אחרון:</strong> 10.12.2026 • 23:18 (142 מסמכים פעילים ב-RAM/Drive)</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+              <button type="button" class="btn btn-primary" id="btn-resync">🔄 סנכרן אינדקס מחדש</button>
+              <button type="button" class="btn" id="btn-oauth-reauth">🔗 חבר / החלף חשבון Google</button>
+              <a href="#drive-preview" class="btn" id="btn-open-drive">📂 פתח ב-Google Drive ↗</a>
+            </div>
+            <div id="resync-msg" class="hidden" style="color:var(--success); font-weight:700; margin-bottom:10px;">
+              ✓ אינדקס FTS5 + Embeddings סונכרן בזיכרון ונשמר ב-Drive (/07/_system_index/index_bundle.db).
+            </div>
+            <div class="field-label">מבנה התיקיות שנוצר אוטומטית ב-Drive של היישוב:</div>
+            <div class="folder-tree" id="drive-tree">CommitteeOS_Archive (ועד מקומי כפר מעש)/
+├── 01_Documents/2026/ (Security, Infra, TABA, Budget, Protocols, Field_Reports)
+├── 01_Documents/_Closed_Door_Restricted/
+├── 02_Processed_Markdown/
+├── 03_Reports/ (Google Docs & Accessible PDFs)
+├── 04_Playbooks/
+├── 05_Tenant_Skills/
+├── 06_Compliance_Exports/
+└── _system_index/ (document_manifest.json, index_bundle.db, structured_bi.json)</div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>🤖 מפתח Gemini API עצמי (BYOK)</span>
+              <span class="pill pill-green" id="gemini-pill">✓ מאומת</span>
+            </div>
+            <p style="color:var(--text-muted); margin-top:0;">
+              היישוב מפעיל את יכולות ה-AI באמצעות המפתח העצמי שלו (מוצפן ב-GCP KMS). שרת ה-SaaS אינו שומר שאילתות או מסמכים.
+            </p>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div>
+                <label for="gemini-key" class="field-label">מפתח Gemini API (מוסתר)</label>
+                <input id="gemini-key" type="password" class="input-control" dir="ltr" value="AIzaSyDemoKeyKfarMaas2026Secret" />
+              </div>
+              <div class="form-grid">
+                <div>
+                  <label for="gemini-model" class="field-label">מודל עיבוד ראשי</label>
+                  <select id="gemini-model" class="input-control" dir="ltr">
+                    <option value="gemini-4-hydrogen">gemini-4-hydrogen (מומלץ)</option>
+                    <option value="gemini-4-flash">gemini-4-flash</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="embed-model" class="field-label">מודל Embeddings</label>
+                  <input id="embed-model" class="input-control" dir="ltr" value="gemini-embedding-2" readonly />
+                </div>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="btn-test-gemini">⚡ בדוק חיבור (gemini-4-hydrogen)</button>
+                <button type="button" class="btn" id="btn-save-gemini">💾 שמור מפתח</button>
+              </div>
+              <div id="gemini-test-result" class="hidden" style="padding:10px 12px; border-radius:10px; background:var(--success-soft); border:1px solid rgba(21,128,61,0.25); font-weight:700;">
+                ✓ חיבור תקין ל-gemini-4-hydrogen (זמן תגובה: 420ms).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: USERS & RBAC MATRIX -->
+      <section id="tab-users" class="tab-panel">
+        <div class="card">
+          <div class="card-title">
+            <span>👥 הזמנת משתמש חדש למטריצת ההרשאות</span>
+            <span class="pill pill-blue" id="user-count-pill">7 משתמשים רשומים</span>
+          </div>
+          <div class="form-grid" style="margin-bottom:12px;">
+            <div>
+              <label for="inv-name" class="field-label">שם מלא</label>
+              <input id="inv-name" class="input-control" placeholder="לדוגמה: דנה כהן" />
+            </div>
+            <div>
+              <label for="inv-email" class="field-label">כתובת דוא״ל (לקבלת OTP)</label>
+              <input id="inv-email" type="email" class="input-control" dir="ltr" placeholder="dana@kfar-maas.org.il" />
+            </div>
+            <div>
+              <label for="inv-role" class="field-label">תפקיד</label>
+              <select id="inv-role" class="input-control">
+                <option value="domain_lead">מוביל תחום (Domain Lead)</option>
+                <option value="member">חבר ועד (Member)</option>
+                <option value="secretary">מזכיר/ה (Secretary)</option>
+                <option value="treasurer">גזבר (Treasurer)</option>
+                <option value="auditor">מבקר חיצוני (Auditor — קריאה בלבד)</option>
+                <option value="tenant_admin">מנהל יישוב (Tenant Admin)</option>
+              </select>
+            </div>
+            <div>
+              <label for="inv-domains" class="field-label">תחומים מורשים</label>
+              <select id="inv-domains" class="input-control">
+                <option value="כל התחומים (*)">כל התחומים (*)</option>
+                <option value="ביטחון ותשתיות">ביטחון ותשתיות</option>
+                <option value="תב״ע ותכנון">תב״ע ותכנון</option>
+                <option value="תקציב וספקים">תקציב וספקים</option>
+                <option value="קהילה ונוער">קהילה ונוער</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+            <label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="inv-upload" checked style="width:20px;height:20px;" /> העלאה ל-Drive</label>
+            <label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="inv-reports" checked style="width:20px;height:20px;" /> הפקת דוחות</label>
+            <label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="inv-closed" style="width:20px;height:20px;" /> 🔒 גישה לדלתיים סגורות</label>
+            <label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="inv-outbound" style="width:20px;height:20px;" /> שליחת דיוור לתושבים</label>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-add-user">+ שלח הזמנה והוסף לטבלה</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>🛡️ מטריצת RBAC, אימות MFA ומודעות סייבר</span></div>
+          <div class="table-wrap">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th>שם ודוא״ל</th>
+                  <th>תפקיד</th>
+                  <th>תחומים</th>
+                  <th>העלאה</th>
+                  <th>דוחות</th>
+                  <th>🔒 דלתיים סגורות</th>
+                  <th>שליחה החוצה</th>
+                  <th>MFA & מודעות</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody"></tbody>
+            </table>
+          </div>
+          <div class="mobile-cards-list" id="users-mobile"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: EMAIL ROUTING STUDIO -->
+      <section id="tab-email" class="tab-panel">
+        <div class="card">
+          <div class="sub-tabs" role="tablist">
+            <button type="button" class="sub-tab active" data-sub="otp">1. תיבת שליחת OTP</button>
+            <button type="button" class="sub-tab" data-sub="inbound">2. כללי ארכיון נכנסים (Gmail)</button>
+            <button type="button" class="sub-tab" data-sub="outbound">3. דיוור יוצא ומניעת לשון הרע</button>
+          </div>
+
+          <!-- Sub-tab 1: OTP Mailbox -->
+          <div id="sub-otp" class="sub-panel active">
+            <div class="form-grid">
+              <div>
+                <label for="otp-sender" class="field-label">כתובת שולח לקודי התחברות (OTP)</label>
+                <select id="otp-sender" class="input-control">
+                  <option value="vaad.kfarmaas@gmail.com">vaad.kfarmaas@gmail.com (חשבון ראשי מחובר)</option>
+                  <option value="noreply@kfar-maas.org.il">noreply@kfar-maas.org.il (Send-As Alias)</option>
+                </select>
+              </div>
+              <div>
+                <div class="field-label">בדיקת אימות דואר (DMARC / SPF)</div>
+                <div style="display:flex; gap:10px; align-items:center; min-height:44px;">
+                  <span class="pill pill-green">✓ SPF תקין</span>
+                  <span class="pill pill-green">✓ DMARC מאומת</span>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn btn-primary" id="btn-test-otp">📧 שלח OTP לבדיקה לכתובת המנהל</button>
+              <span id="test-otp-msg" class="hidden" style="color:var(--success); font-weight:700;">✓ הודעת OTP נשלחה דרך Gmail API של היישוב (210ms).</span>
+            </div>
+          </div>
+
+          <!-- Sub-tab 2: Inbound Rules -->
+          <div id="sub-inbound" class="sub-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+              <strong>כללים אוטומטיים לארכוב מיילים וקבצים מצורפים אל Google Drive:</strong>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn btn-sm" id="btn-sync-gmail">🔄 סנכרן Gmail כעת</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-add-rule">+ הוסף כלל</button>
+              </div>
+            </div>
+            <div id="sync-gmail-msg" class="hidden" style="margin-bottom:12px; padding:10px 12px; border-radius:10px; background:var(--success-soft); font-weight:700;">
+              ✓ בוצעה סריקה: אותרו 2 הצעות מחיר חדשות מ"ירוק לעד" — נשמרו ב-/01_Documents/2026/Gardening/.
+            </div>
+            <div class="table-wrap">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>שם הכלל</th>
+                    <th>תנאי סינון (שולח / נושא / תווית)</th>
+                    <th>תיקיית יעד</th>
+                    <th>רגישות ושמירה</th>
+                    <th>התראה למוביל</th>
+                    <th>פעיל</th>
+                  </tr>
+                </thead>
+                <tbody id="rules-tbody"></tbody>
+              </table>
+            </div>
+            <div class="mobile-cards-list" id="rules-mobile"></div>
+          </div>
+
+          <!-- Sub-tab 3: Outbound & Guardrail -->
+          <div id="sub-outbound" class="sub-panel">
+            <div class="form-grid">
+              <div>
+                <label for="out-sender" class="field-label">תיבת שליחת דוחות והתראות שטח</label>
+                <input id="out-sender" class="input-control" dir="ltr" value="vaad.kfarmaas@gmail.com" />
+              </div>
+              <div>
+                <label for="digest-cron" class="field-label">תזמון תקציר מצפן חודשי לוועד</label>
+                <select id="digest-cron" class="input-control">
+                  <option>בכל 1 לחודש בשעה 08:00</option>
+                  <option>בכל יום ראשון בשעה 08:30</option>
+                  <option>ללא שליחה אוטומטית (ידני בלבד)</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:16px; padding:14px; border-radius:10px; background:var(--warning-soft); border:1px solid rgba(180,83,9,0.25);">
+              <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;">
+                <input type="checkbox" checked style="width:22px;height:22px; margin-top:2px;" />
+                <div>
+                  <strong>🛡️ אכיפת מנגנון מניעת לשון הרע ופרטיות לפני שליחה (Anti-Defamation Guardrail)</strong>
+                  <div style="font-size:0.88rem; margin-top:4px;">סורק אוטומטית לפני כל שליחת מייל או ייצוא לתושבים: מונע חשיפת רשימות חייבים שמית, מספרי ת.ז., וציטוטים מתוך מסמכי דלתיים סגורות.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SKILLS & CALENDAR STUDIO -->
+      <section id="tab-skills" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>📦 מיומנויות מערכת משויכות (System Skills)</span>
+              <span class="pill pill-blue">Vanilla Moshav v1.2</span>
+            </div>
+            <div id="sys-skills-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>✨ מיומנות יישובית מותאמת אישית (/05_Tenant_Skills/)</span>
+              <span class="pill pill-green">נשמר ב-Drive</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div>
+                <label for="ts-title" class="field-label">שם המיומנות המותאמת</label>
+                <input id="ts-title" class="input-control" value="סיכום הידברות ב-5 עוגנים מול האגודה" />
+              </div>
+              <div>
+                <label for="ts-prompt" class="field-label">הנחיה מותאמת לכפר מעש</label>
+                <textarea id="ts-prompt" class="input-control" style="min-height:96px;">הפק דוח סטטוס מעודכן עבור 5 העוגנים: תב״ע (משקי עזר), שטחים ציבוריים, שערים חקלאיים, בית עלמין ועגלת הקפה, כולל עמדת הוועד המקומי ועלויות שאושרו.</textarea>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-save-ts">💾 שמור כקובץ JSON ב-Google Drive של היישוב</button>
+              <div id="ts-msg" class="hidden" style="color:var(--success); font-weight:700;">✓ נשמר ב-/05_Tenant_Skills/aguda_5_anchors.json והתווסף לדוחות המשתמשים.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: COMPLIANCE & AUDIT LOGS -->
+      <section id="tab-compliance" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>⚖️ פרופיל ציות — תיקון 13, דלתיים סגורות ונגישות</span>
+              <span class="pill pill-amber" id="comp-level-pill">רמה בינונית (גוף ציבורי)</span>
+            </div>
+            <div id="aguda-exemption-box" class="hidden" style="padding:12px; border-radius:10px; background:var(--primary-soft); margin-bottom:12px;">
+              <strong>📋 טופס תיעוד הקלת "רמה בסיסית" (תאגיד פרטי ≤ 10 מורשי גישה):</strong>
+              <div style="font-size:0.88rem; margin-top:4px;">באגודה רשומים 8 מורשי גישה בלבד. ניתן לתעד כאן החלטה בכתב להסתפק ברמת אבטחה בסיסית.</div>
+            </div>
+            <div class="form-grid">
+              <div>
+                <label class="field-label" for="dpo-name">ממונה הגנת פרטיות (DPO)</label>
+                <input id="dpo-name" class="input-control" value="עו״ד יעל רוזן (DPO משותף)" />
+              </div>
+              <div>
+                <label class="field-label" for="dpo-email">דוא״ל DPO</label>
+                <input id="dpo-email" class="input-control" dir="ltr" value="dpo@dsharon-cluster.org.il" />
+              </div>
+              <div>
+                <label class="field-label" for="a11y-coord">רכז נגישות (ת״י 5568)</label>
+                <input id="a11y-coord" class="input-control" value="מיכל לוי • 054-5551234" />
+              </div>
+              <div>
+                <label class="field-label">הסכם עיבוד מידע (תקנה 15)</label>
+                <div style="min-height:44px; display:flex; align-items:center;">
+                  <span class="pill pill-green">✓ נחתם ע״י אבי (01.12.2026)</span>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:12px;">
+              <label class="field-label" for="sec11-text">נוסח הודעת יידוע סעיף 11 (מוצג בדיווחי שטח וטפסים)</label>
+              <textarea id="sec11-text" class="input-control" style="min-height:76px;">הפרטים והתמונה נשמרים בתיקיית הוועד המקומי לצורך טיפול בפנייה ותיעוד מוניציפלי בהתאם לחוק. ליצירת קשר עם ממונה הפרטיות: dpo@dsharon-cluster.org.il.</textarea>
+            </div>
+            <div style="margin-top:12px;">
+              <label style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                <input type="checkbox" checked style="width:20px;height:20px;" />
+                <span><strong>הפעל שער AI לדלתיים סגורות:</strong> אושר ע״י DPO עם מפתח BYOK בלבד</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>📜 יומן בקרת גישה ויצוא (ללא תוכן — תיקון 13)</span>
+              <input id="audit-filter" class="input-control" style="max-width:220px;" placeholder="סינון לפי פעולה או משתמש..." />
+            </div>
+            <div class="table-wrap">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>זמן</th>
+                    <th>משתמש</th>
+                    <th>פעולה</th>
+                    <th>מזהה מסמך ב-Drive</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-tbody"></tbody>
+              </table>
+            </div>
+            <div class="mobile-cards-list" id="audit-mobile"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="trust-footer">
+      <div><strong>🔒 בעלות מלאה (Zero-Custody):</strong> כל הקבצים, הכללים והמיומנויות המותאמות שמורים ב-Google Drive של היישוב (<code dir="ltr" id="footer-email">vaad.kfarmaas@gmail.com</code>).</div>
+      <div><strong>⚖️ נגישות וציות:</strong> ת״י 5568 AA • תיקון 13 לחוק הגנת הפרטיות.</div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const USERS = [
+        { name: 'אבי (יו״ר הוועד)', email: 'avi.chair@kfar-maas.org.il', role: 'tenant_admin', domains: 'כל התחומים (*)', upload: true, reports: true, closed: true, outbound: true, mfa: true, signed: true },
+        { name: 'מיכל (מזכירה)', email: 'michal.sec@kfar-maas.org.il', role: 'secretary', domains: 'כל התחומים (*)', upload: true, reports: true, closed: true, outbound: true, mfa: true, signed: true },
+        { name: 'אמיר (גזבר)', email: 'amir.tr@kfar-maas.org.il', role: 'treasurer', domains: 'תקציב וספקים', upload: true, reports: true, closed: true, outbound: false, mfa: true, signed: true },
+        { name: 'דן (מוביל תשתיות)', email: 'dan.infra@kfar-maas.org.il', role: 'domain_lead', domains: 'תשתיות, ביטחון', upload: true, reports: true, closed: false, outbound: false, mfa: false, signed: true },
+        { name: 'רועי (חבר ועד)', email: 'roee@kfar-maas.org.il', role: 'member', domains: 'כל התחומים (*)', upload: true, reports: true, closed: false, outbound: false, mfa: false, signed: false },
+        { name: 'משרד מבקר (רו״ח)', email: 'audit.cpa@external.co.il', role: 'auditor', domains: 'כל התחומים (*)', upload: false, reports: false, closed: false, outbound: false, mfa: true, signed: true }
+      ];
+
+      const RULES = [
+        { name: 'הצעות מחיר וחשבוניות גינון', cond: 'נושא: "הצעת מחיר|חשבונית" • קבצים מצורפים', folder: '/2026/Gardening/', sens: 'internal • 7 שנים', notify: 'מוביל גינון', active: true },
+        { name: 'דוחות המועצה האזורית', cond: 'שולח: *@dsharon.org.il', folder: '/2026/Protocols/', sens: 'internal • לצמיתות', notify: 'מזכירה + יו״ר', active: true },
+        { name: 'פניות תב״ע ותכנון', cond: 'תווית Gmail: CommitteeOS/TABA', folder: '/2026/TABA_Planning/', sens: 'internal • לצמיתות', notify: 'צוות תב״ע', active: true }
+      ];
+
+      const SYS_SKILLS = [
+        { name: 'תדריך קדם-ישיבה ליו״ר ולחברי הוועד', cat: 'דוח מנהלים', visible: true },
+        { name: 'הישגי הוועד לתושבים (עם הגנת לשון הרע)', cat: 'דיוור לתושבים', visible: true },
+        { name: 'השוואת מחירי ספקים והתייקרויות', cat: 'BI ותקציב', visible: true },
+        { name: 'טיוטת מענה לבקשת חופש מידע (SLA 30 יום)', cat: 'רגולציה', visible: true }
+      ];
+
+      const AUDIT_LOGS = [
+        { ts: '10.12 22:40', actor: 'אבי (יו״ר)', action: 'EXPORT_GDOC (הישגי הוועד)', fileId: 'gd_1Xy9...8a2' },
+        { ts: '10.12 21:15', actor: 'מיכל (מזכירה)', action: 'UPLOAD_CLOSED_DOOR', fileId: 'gd_9Km2...3p1' },
+        { ts: '10.12 18:04', actor: 'דן (תשתיות)', action: 'FIELD_REPORT_CREATE', fileId: 'gd_4Rt7...9q0' },
+        { ts: '09.12 14:22', actor: 'רו״ח מבקר', action: 'READ_PROTOCOL (21.01.2026)', fileId: 'gd_2Ab8...1c4' }
+      ];
+
+      function el(id) { return document.getElementById(id); }
+
+      // Main Tabs
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + btn.dataset.tab));
+        });
+      });
+
+      // Sub Tabs (Email)
+      document.querySelectorAll('.sub-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.sub-tab').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.sub-panel').forEach(p => p.classList.toggle('active', p.id === 'sub-' + btn.dataset.sub));
+        });
+      });
+
+      // Entity Switcher (Two Hats)
+      el('entity-switcher').addEventListener('change', (e) => {
+        const isAguda = e.target.value === 'aguda';
+        el('sec-level-badge').textContent = isAguda ? 'רמת אבטחה: בסיסית/בינונית (תאגיד פרטי)' : 'רמת אבטחה: בינונית (נעול בדין)';
+        el('comp-level-pill').textContent = isAguda ? 'תאגיד פרטי (זכאי לבדיקת הקלה ≤10)' : 'רמה בינונית (גוף ציבורי)';
+        el('aguda-exemption-box').classList.toggle('hidden', !isAguda);
+        const mail = isAguda ? 'aguda.kfarmaas@gmail.com' : 'vaad.kfarmaas@gmail.com';
+        el('connected-email').textContent = mail;
+        el('footer-email').textContent = mail;
+        el('out-sender').value = mail;
+        el('drive-tree').textContent = el('drive-tree').textContent.replace(/CommitteeOS_Archive \([^)]+\)/, isAguda ? 'CommitteeOS_Archive (אגודה שיתופית כפר מעש)' : 'CommitteeOS_Archive (ועד מקומי כפר מעש)');
+      });
+
+      // Connections actions
+      el('btn-resync').addEventListener('click', () => {
+        el('resync-msg').classList.remove('hidden');
+        setTimeout(() => el('resync-msg').classList.add('hidden'), 3500);
+      });
+      el('btn-test-gemini').addEventListener('click', () => el('gemini-test-result').classList.remove('hidden'));
+      el('btn-test-otp').addEventListener('click', () => el('test-otp-msg').classList.remove('hidden'));
+      el('btn-sync-gmail').addEventListener('click', () => el('sync-gmail-msg').classList.remove('hidden'));
+      el('btn-save-ts').addEventListener('click', () => el('ts-msg').classList.remove('hidden'));
+
+      function renderUsers() {
+        el('user-count-pill').textContent = USERS.length + ' משתמשים רשומים';
+        el('users-tbody').innerHTML = USERS.map((u, idx) => `
+          <tr>
+            <td><strong>${u.name}</strong><div style="font-size:0.82rem; color:var(--text-muted);" dir="ltr">${u.email}</div></td>
+            <td><span class="pill pill-blue">${u.role}</span></td>
+            <td>${u.domains}</td>
+            <td><input type="checkbox" ${u.upload ? 'checked' : ''} style="width:18px;height:18px;" aria-label="העלאה" /></td>
+            <td><input type="checkbox" ${u.reports ? 'checked' : ''} style="width:18px;height:18px;" aria-label="דוחות" /></td>
+            <td><input type="checkbox" ${u.closed ? 'checked' : ''} style="width:18px;height:18px;" aria-label="דלתיים סגורות" /></td>
+            <td><input type="checkbox" ${u.outbound ? 'checked' : ''} style="width:18px;height:18px;" aria-label="דיוור החוצה" /></td>
+            <td>
+              <span class="pill ${u.mfa ? 'pill-green' : 'pill-amber'}">${u.mfa ? 'MFA פעיל' : 'ללא MFA'}</span>
+              <span class="pill ${u.signed ? 'pill-green' : 'pill-red'}">${u.signed ? 'חתם סייבר' : 'ממתין לחתימה'}</span>
+            </td>
+          </tr>
+        `).join('');
+
+        el('users-mobile').innerHTML = USERS.map(u => `
+          <div class="mobile-data-card">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <strong>${u.name}</strong>
+              <span class="pill pill-blue">${u.role}</span>
+            </div>
+            <div style="font-size:0.84rem; color:var(--text-muted); margin:4px 0;" dir="ltr">${u.email}</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">
+              <span class="pill ${u.closed ? 'pill-red' : 'pill-green'}">${u.closed ? '🔒 דלתיים סגורות' : 'ללא דלתיים סגורות'}</span>
+              <span class="pill ${u.signed ? 'pill-green' : 'pill-amber'}">${u.signed ? 'חתם מודעות' : 'לא חתם'}</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      el('btn-add-user').addEventListener('click', () => {
+        const name = el('inv-name').value.trim();
+        const email = el('inv-email').value.trim();
+        if (!name || !email) return;
+        USERS.unshift({
+          name, email,
+          role: el('inv-role').value,
+          domains: el('inv-domains').value,
+          upload: el('inv-upload').checked,
+          reports: el('inv-reports').checked,
+          closed: el('inv-closed').checked,
+          outbound: el('inv-outbound').checked,
+          mfa: false,
+          signed: false
+        });
+        el('inv-name').value = '';
+        el('inv-email').value = '';
+        renderUsers();
+      });
+
+      function renderRules() {
+        el('rules-tbody').innerHTML = RULES.map(r => `
+          <tr>
+            <td><strong>${r.name}</strong></td>
+            <td style="font-size:0.88rem;">${r.cond}</td>
+            <td><code dir="ltr">${r.folder}</code></td>
+            <td><span class="pill pill-blue">${r.sens}</span></td>
+            <td>${r.notify}</td>
+            <td><input type="checkbox" ${r.active ? 'checked' : ''} style="width:18px;height:18px;" aria-label="כלל פעיל" /></td>
+          </tr>
+        `).join('');
+
+        el('rules-mobile').innerHTML = RULES.map(r => `
+          <div class="mobile-data-card">
+            <strong>${r.name}</strong>
+            <div style="font-size:0.86rem; color:var(--text-muted); margin:4px 0;">${r.cond}</div>
+            <div><code dir="ltr">${r.folder}</code> • <span class="pill pill-blue">${r.sens}</span></div>
+          </div>
+        `).join('');
+      }
+
+      el('btn-add-rule').addEventListener('click', () => {
+        RULES.push({
+          name: 'התראות פיקוח וביטחון (כלל חדש)',
+          cond: 'תווית Gmail: Security_Alerts',
+          folder: '/2026/Security/',
+          sens: 'internal • 7 שנים',
+          notify: 'מוביל ביטחון',
+          active: true
+        });
+        renderRules();
+      });
+
+      function renderSysSkills() {
+        el('sys-skills-list').innerHTML = SYS_SKILLS.map((s, i) => `
+          <div style="padding:12px; border-radius:10px; background:var(--surface-alt); border:1px solid var(--border-soft); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+            <div>
+              <strong>${s.name}</strong>
+              <div style="font-size:0.84rem; color:var(--text-muted);">${s.cat} • מנוהל ע״י המערכת (Read-Only)</div>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button type="button" class="btn btn-sm" onclick="document.getElementById('ts-title').value='עותק מותאם: ${s.name.replace(/'/g, '')}'">התאם עותק</button>
+              <label style="display:flex; align-items:center; gap:5px; font-size:0.86rem;"><input type="checkbox" ${s.visible ? 'checked' : ''} style="width:18px;height:18px;" /> גלוי</label>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderAudit() {
+        const q = el('audit-filter').value.trim().toLowerCase();
+        const rows = AUDIT_LOGS.filter(a => !q || a.actor.toLowerCase().includes(q) || a.action.toLowerCase().includes(q));
+        el('audit-tbody').innerHTML = rows.map(a => `
+          <tr>
+            <td>${a.ts}</td>
+            <td><strong>${a.actor}</strong></td>
+            <td><code dir="ltr">${a.action}</code></td>
+            <td><code dir="ltr">${a.fileId}</code></td>
+          </tr>
+        `).join('');
+        el('audit-mobile').innerHTML = rows.map(a => `
+          <div class="mobile-data-card">
+            <strong>${a.actor}</strong> • <span style="font-size:0.84rem; color:var(--text-muted);">${a.ts}</span>
+            <div style="margin-top:4px;"><code dir="ltr">${a.action}</code> (${a.fileId})</div>
+          </div>
+        `).join('');
+      }
+      el('audit-filter').addEventListener('input', renderAudit);
+
+      // Theme & Language
+      let theme = 'light', lang = 'he';
+      el('btn-theme').addEventListener('click', () => {
+        theme = theme === 'light' ? 'dark' : 'light';
+        if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        else document.documentElement.removeAttribute('data-theme');
+        el('btn-theme').textContent = theme === 'light' ? (lang === 'he' ? '🌙 מצב כהה' : '🌙 Dark Mode') : (lang === 'he' ? '☀️ מצב בהיר' : '☀️ Light Mode');
+      });
+      el('btn-lang').addEventListener('click', () => {
+        lang = lang === 'he' ? 'en' : 'he';
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+        el('btn-lang').textContent = lang === 'he' ? '🌐 English' : '🌐 עברית';
+      });
+
+      renderUsers();
+      renderRules();
+      renderSysSkills();
+      renderAudit();
+    })();
+  </script>
+</body>
+</html>

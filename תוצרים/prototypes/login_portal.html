@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CommitteeOS — פורטל כניסה ואימות (/login)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-text: #ffffff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --border-soft: #1f2937;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-text: #ffffff;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Heebo", "Rubik", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select { font-family: inherit; font-size: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute; top: -100px; inset-inline-start: 16px;
+      background: var(--primary); color: var(--primary-text);
+      padding: 10px 16px; border-radius: 10px; z-index: 999; font-weight: 700; text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .top-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-bar-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .btn-primary {
+      background: var(--primary); color: var(--primary-text); border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: var(--primary-text); }
+
+    .main-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .login-shell {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .brand-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .brand-head h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    .brand-head p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-alt);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      margin-bottom: 20px;
+    }
+    .mode-tab {
+      min-height: 44px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-tab.active {
+      background: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .field-group { margin-bottom: 16px; }
+    .field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+    }
+    .input-control {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn:hover, .chip-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .otp-inputs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      direction: ltr;
+      margin: 14px 0;
+    }
+    .otp-digit {
+      width: 48px;
+      height: 54px;
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .info-banner {
+      background: var(--primary-soft);
+      border: 1px solid rgba(29, 78, 216, 0.28);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .entity-card {
+      border: 2px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface-alt);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .entity-card:hover { border-color: var(--primary); background: var(--primary-soft); }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .pill-blue { background: var(--primary-soft); color: var(--primary); }
+    .pill-green { background: var(--success-soft); color: var(--success); }
+    .pill-amber { background: var(--warning-soft); color: var(--warning); }
+
+    .sec11-box {
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--success-soft);
+      border: 1px solid rgba(21, 128, 61, 0.25);
+      font-size: 0.86rem;
+    }
+
+    .hidden { display: none !important; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      max-width: 620px; width: 100%; overflow: hidden; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      padding: 14px 18px; background: var(--surface-alt); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .modal-body { padding: 18px; font-size: 0.96rem; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip">דלג לתוכן הראשי</a>
+
+  <header class="top-bar">
+    <div class="top-bar-group">
+      <a href="./index.html" class="btn" data-i18n="back_hub">⬅ כל האבות-טיפוס</a>
+      <span style="font-weight: 800;">🏛️ CommitteeOS</span>
+    </div>
+    <div class="top-bar-group">
+      <button id="btn-a11y" type="button" class="btn" data-i18n="a11y_btn">♿ נגישות AA</button>
+      <button id="btn-lang" type="button" class="btn">🌐 English</button>
+      <button id="btn-theme" type="button" class="btn">🌙 מצב כהה</button>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-wrap">
+    <section class="login-shell" aria-labelledby="login-title">
+      <div class="brand-head">
+        <h1 id="login-title" data-i18n="title">כניסה מאובטחת למערכת הוועד</h1>
+        <p data-i18n="subtitle">אימות ללא סיסמה מתוך תיבת הדואר של היישוב שלך — מידע בשליטה מלאה</p>
+      </div>
+
+      <div class="mode-tabs" role="tablist" aria-label="סוג כניסה">
+        <button type="button" class="mode-tab active" id="tab-tenant" role="tab" aria-selected="true" data-i18n="tab_tenant">
+          👥 חברי ועד ומנהלי יישוב (OTP)
+        </button>
+        <button type="button" class="mode-tab" id="tab-sys" role="tab" aria-selected="false" data-i18n="tab_sys">
+          🛠️ מנהל מערכת (OAuth + MFA)
+        </button>
+      </div>
+
+      <!-- TENANT USER / TENANT ADMIN OTP FLOW -->
+      <div id="panel-tenant">
+        <div class="field-label" data-i18n="demo_profiles">בחירה מהירה לתרחיש הדגמה:</div>
+        <div class="preset-row">
+          <button type="button" class="chip-btn active" data-preset="dual_chair">🎭 יו״ר דו-כובעי (ועד + אגודה)</button>
+          <button type="button" class="chip-btn" data-preset="secretary">⚙️ מזכירת ועד (Tenant Admin)</button>
+          <button type="button" class="chip-btn" data-preset="member">📋 חבר ועד (Tenant User)</button>
+          <button type="button" class="chip-btn" data-preset="auditor">🔍 מבקר חיצוני (קריאה בלבד)</button>
+        </div>
+
+        <!-- Step 1: Enter email -->
+        <div id="otp-step-1">
+          <div class="field-group">
+            <label for="tenant-slug" class="field-label" data-i18n="lbl_slug">מזהה יישוב / עמותה (Tenant Slug)</label>
+            <select id="tenant-slug" class="input-control">
+              <option value="kfar-maas-vaad">כפר מעש — ועד מקומי (kfar-maas-vaad)</option>
+              <option value="kfar-maas-aguda">כפר מעש — אגודה שיתופית (kfar-maas-aguda)</option>
+              <option value="ein-vered-vaad">עין ורד — ועד מקומי (ein-vered-vaad)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="user-email" class="field-label" data-i18n="lbl_email">דוא״ל רשום בוועד</label>
+            <input id="user-email" type="email" class="input-control" value="avi.chair@kfar-maas.org.il" dir="ltr" />
+          </div>
+
+          <button id="btn-send-otp" type="button" class="btn btn-primary" style="width:100%;" data-i18n="btn_send_otp">
+            📧 שלח קוד חד-פעמי (OTP) מתיבת היישוב
+          </button>
+        </div>
+
+        <!-- Step 2: Enter 6-digit OTP -->
+        <div id="otp-step-2" class="hidden">
+          <div class="info-banner" id="otp-sent-banner">
+            קוד בן 6 ספרות נשלח מתיבת היישוב <strong>vaad.kfarmaas@gmail.com</strong> אל <strong id="sent-to-email" dir="ltr"></strong> (תוקף: 10 דקות).
+          </div>
+
+          <div class="field-label" style="text-align:center;" data-i18n="lbl_otp">הזינו את קוד האימות (לצורך הדגמה: 482910)</div>
+          <div class="otp-inputs" role="group" aria-label="קוד אימות 6 ספרות">
+            <input class="otp-digit" maxlength="1" value="4" aria-label="ספרה 1" />
+            <input class="otp-digit" maxlength="1" value="8" aria-label="ספרה 2" />
+            <input class="otp-digit" maxlength="1" value="2" aria-label="ספרה 3" />
+            <input class="otp-digit" maxlength="1" value="9" aria-label="ספרה 4" />
+            <input class="otp-digit" maxlength="1" value="1" aria-label="ספרה 5" />
+            <input class="otp-digit" maxlength="1" value="0" aria-label="ספרה 6" />
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button id="btn-verify-otp" type="button" class="btn btn-primary" style="flex:1;" data-i18n="btn_verify">
+              ✓ אמת והיכנס
+            </button>
+            <button id="btn-back-email" type="button" class="btn" data-i18n="btn_back">חזרה</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Two-Hats Entity Switcher if Dual-Hatted -->
+        <div id="otp-step-3" class="hidden">
+          <div class="info-banner">
+            <strong data-i18n="two_hats_title">🎭 זוהו 2 כובעים משפטיים פעילים ("זהות ועדים"):</strong>
+            <div data-i18n="two_hats_sub" style="margin-top:4px;">בחרו לאיזו ישות משפטית להיכנס כעת. המידע והפרוטוקולים מופרדים לחלוטין בין התיקיות.</div>
+          </div>
+
+          <div class="entity-card" onclick="window.location.href='./tenant_user_app.html'">
+            <div>
+              <strong>🏡 ועד מקומי כפר מעש</strong>
+              <div style="font-size:0.88rem; color:var(--text-muted);">גוף ציבורי • רמת אבטחה בינונית (תיקון 13) • הרשאה: דלתיים סגורות</div>
+            </div>
+            <span class="pill pill-blue">כניסה ל-/app ↗</span>
+          </div>
+
+          <div class="entity-card" onclick="window.location.href='./tenant_admin_console.html'">
+            <div>
+              <strong>⚙️ כפר מעש — ניהול יישוב (Tenant Admin)</strong>
+              <div style="font-size:0.88rem; color:var(--text-muted);">חיבורי Google/Gemini, ניהול הרשאות, חוקי Gmail ופרופיל ציות</div>
+            </div>
+            <span class="pill pill-green">כניסה ל-/admin ↗</span>
+          </div>
+
+          <div class="entity-card" onclick="window.location.href='./tenant_user_app.html#aguda'">
+            <div>
+              <strong>🌾 אגודה שיתופית כפר מעש</strong>
+              <div style="font-size:0.88rem; color:var(--text-muted);">תאגיד פרטי • פנקס החלטות נפרד ב-Drive נפרד</div>
+            </div>
+            <span class="pill pill-amber">כניסה לאגודה ↗</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SYSTEM ADMIN OAUTH + MFA FLOW -->
+      <div id="panel-sys" class="hidden">
+        <div class="info-banner" data-i18n="sys_info">
+          <strong>🔐 גישת מפעיל SaaS מוגבלת למטא-דאטה בלבד:</strong> למנהל המערכת אין כל גישה לקריאה או חיפוש של מסמכי יישובים.
+        </div>
+        <div class="field-group">
+          <label for="sys-email" class="field-label" data-i18n="sys_email">חשבון מפעיל מאומת (Google Workspace)</label>
+          <input id="sys-email" type="email" class="input-control" value="eitan@committeeos.il" dir="ltr" />
+        </div>
+        <div class="field-group">
+          <label for="sys-mfa" class="field-label" data-i18n="sys_mfa">קוד אימות דו-שלבי (TOTP Authenticator)</label>
+          <input id="sys-mfa" type="text" class="input-control" value="739 204" dir="ltr" />
+        </div>
+        <a href="./system_admin_console.html" class="btn btn-primary" style="width:100%;" data-i18n="sys_cta">
+          🛡️ התחבר עם Google OAuth + MFA לקונסולת /sys ↗
+        </a>
+      </div>
+
+      <div class="sec11-box" data-i18n="sec11">
+        <strong>⚖️ הודעת יידוע (סעיף 11 לחוק הגנת הפרטיות):</strong> פרטי ההתחברות (כתובת דוא״ל ויומן כניסות) משמשים לאימות זהות ואבטחת מידע בלבד, בהתאם להרשאות הוועד. כל מסמכי היישוב נשמרים ב-Google Drive של היישוב בלבד.
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessibility Modal -->
+  <div id="a11y-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="a11y-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="a11y-title">♿ הצהרת נגישות — תקן ישראלי 5568 (רמה AA)</strong>
+        <button id="btn-close-a11y" type="button" class="btn" style="min-height:38px;">✕ סגור</button>
+      </div>
+      <div class="modal-body">
+        <p>מערכת CommitteeOS מותאמת לדרישות הנגישות לפי ת״י 5568 ו-WCAG 2.0 רמה AA:</p>
+        <ul>
+          <li>תמיכה מלאה בניווט מקלדת, מיקוד מודגש (3px) וקישור דילוג לתוכן הראשי.</li>
+          <li>יחס ניגודיות של לפחות 4.5:1 במצב בהיר ובמצב כהה.</li>
+          <li>אזורי לחיצה בגודל מינימלי של 44×44 פיקסלים.</li>
+          <li>רכז נגישות לדוגמה (כפר מעש): מיכל לוי | accessibility@kfar-maas.org.il</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        dual_chair: { email: 'avi.chair@kfar-maas.org.il', slug: 'kfar-maas-vaad', dest: 'step3' },
+        secretary: { email: 'michal.sec@kfar-maas.org.il', slug: 'kfar-maas-vaad', dest: './tenant_admin_console.html' },
+        member: { email: 'dan.infra@kfar-maas.org.il', slug: 'kfar-maas-vaad', dest: './tenant_user_app.html' },
+        auditor: { email: 'audit.cpa@external.co.il', slug: 'kfar-maas-vaad', dest: './tenant_user_app.html#auditor' }
+      };
+
+      let activePreset = 'dual_chair';
+      let lang = 'he';
+      let theme = 'light';
+
+      const tabTenant = document.getElementById('tab-tenant');
+      const tabSys = document.getElementById('tab-sys');
+      const panelTenant = document.getElementById('panel-tenant');
+      const panelSys = document.getElementById('panel-sys');
+
+      tabTenant.addEventListener('click', () => {
+        tabTenant.classList.add('active'); tabSys.classList.remove('active');
+        tabTenant.setAttribute('aria-selected', 'true'); tabSys.setAttribute('aria-selected', 'false');
+        panelTenant.classList.remove('hidden'); panelSys.classList.add('hidden');
+      });
+
+      tabSys.addEventListener('click', () => {
+        tabSys.classList.add('active'); tabTenant.classList.remove('active');
+        tabSys.setAttribute('aria-selected', 'true'); tabTenant.setAttribute('aria-selected', 'false');
+        panelSys.classList.remove('hidden'); panelTenant.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.chip-btn[data-preset]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.chip-btn[data-preset]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activePreset = btn.dataset.preset;
+          const p = PRESETS[activePreset];
+          document.getElementById('user-email').value = p.email;
+          document.getElementById('tenant-slug').value = p.slug;
+          document.getElementById('otp-step-1').classList.remove('hidden');
+          document.getElementById('otp-step-2').classList.add('hidden');
+          document.getElementById('otp-step-3').classList.add('hidden');
+        });
+      });
+
+      document.getElementById('btn-send-otp').addEventListener('click', () => {
+        const email = document.getElementById('user-email').value.trim() || 'member@kfar-maas.org.il';
+        document.getElementById('sent-to-email').textContent = email;
+        document.getElementById('otp-step-1').classList.add('hidden');
+        document.getElementById('otp-step-2').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-back-email').addEventListener('click', () => {
+        document.getElementById('otp-step-2').classList.add('hidden');
+        document.getElementById('otp-step-1').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-verify-otp').addEventListener('click', () => {
+        const dest = PRESETS[activePreset].dest;
+        if (dest === 'step3') {
+          document.getElementById('otp-step-2').classList.add('hidden');
+          document.getElementById('otp-step-3').classList.remove('hidden');
+        } else {
+          window.location.href = dest;
+        }
+      });
+
+      // Modal
+      const modal = document.getElementById('a11y-modal');
+      document.getElementById('btn-a11y').addEventListener('click', () => modal.classList.add('open'));
+      document.getElementById('btn-close-a11y').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+      // Theme & Lang
+      const I18N = {
+        he: {
+          skip: 'דלג לתוכן הראשי', back_hub: '⬅ כל האבות-טיפוס', a11y_btn: '♿ נגישות AA',
+          title: 'כניסה מאובטחת למערכת הוועד', subtitle: 'אימות ללא סיסמה מתוך תיבת הדואר של היישוב שלך — מידע בשליטה מלאה',
+          tab_tenant: '👥 חברי ועד ומנהלי יישוב (OTP)', tab_sys: '🛠️ מנהל מערכת (OAuth + MFA)',
+          demo_profiles: 'בחירה מהירה לתרחיש הדגמה:', lbl_slug: 'מזהה יישוב / עמותה (Tenant Slug)',
+          lbl_email: 'דוא״ל רשום בוועד', btn_send_otp: '📧 שלח קוד חד-פעמי (OTP) מתיבת היישוב',
+          lbl_otp: 'הזינו את קוד האימות (לצורך הדגמה: 482910)', btn_verify: '✓ אמת והיכנס', btn_back: 'חזרה',
+          two_hats_title: '🎭 זוהו 2 כובעים משפטיים פעילים ("זהות ועדים"):',
+          two_hats_sub: 'בחרו לאיזו ישות משפטית להיכנס כעת. המידע והפרוטוקולים מופרדים לחלוטין בין התיקיות.',
+          sys_info: '🔐 גישת מפעיל SaaS מוגבלת למטא-דאטה בלבד: למנהל המערכת אין כל גישה לקריאה או חיפוש של מסמכי יישובים.',
+          sys_email: 'חשבון מפעיל מאומת (Google Workspace)', sys_mfa: 'קוד אימות דו-שלבי (TOTP Authenticator)',
+          sys_cta: '🛡️ התחבר עם Google OAuth + MFA לקונסולת /sys ↗',
+          sec11: '⚖️ הודעת יידוע (סעיף 11 לחוק הגנת הפרטיות): פרטי ההתחברות (כתובת דוא״ל ויומן כניסות) משמשים לאימות זהות ואבטחת מידע בלבד, בהתאם להרשאות הוועד. כל מסמכי היישוב נשמרים ב-Google Drive של היישוב בלבד.',
+          langBtn: '🌐 English', themeDark: '🌙 מצב כהה', themeLight: '☀️ מצב בהיר'
+        },
+        en: {
+          skip: 'Skip to main content', back_hub: '⬅ All Prototypes', a11y_btn: '♿ Accessibility AA',
+          title: 'Secure Committee Portal Login', subtitle: 'Passwordless verification sent from your committee’s own mailbox — zero data custody',
+          tab_tenant: '👥 Committee Members & Admins (OTP)', tab_sys: '🛠️ System Admin (OAuth + MFA)',
+          demo_profiles: 'Quick Demo Persona Presets:', lbl_slug: 'Tenant Slug / Entity',
+          lbl_email: 'Registered Committee Email', btn_send_otp: '📧 Send 6-Digit OTP from Tenant Mailbox',
+          lbl_otp: 'Enter verification code (demo: 482910)', btn_verify: '✓ Verify & Sign In', btn_back: 'Back',
+          two_hats_title: '🎭 Dual-Hat Memberships Detected ("Two Hats, Two Books"):',
+          two_hats_sub: 'Choose which legal entity to enter. Drive folders and protocol books are strictly isolated.',
+          sys_info: '🔐 Zero-Content Lock: SaaS operators see metadata and health metrics only — never tenant documents or reports.',
+          sys_email: 'Verified Operator Account (Google Workspace)', sys_mfa: 'Two-Factor Code (TOTP Authenticator)',
+          sys_cta: '🛡️ Sign in with Google OAuth + MFA to /sys ↗',
+          sec11: '⚖️ Section 11 Privacy Notice: Email & login audit timestamps are used solely for identity verification and Amendment 13 security auditing. All documents stay inside the tenant’s Google Drive.',
+          langBtn: '🌐 עברית', themeDark: '🌙 Dark Mode', themeLight: '☀️ Light Mode'
+        }
+      };
+
+      function applyLang() {
+        const d = I18N[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (d[k]) el.textContent = d[k];
+        });
+        document.getElementById('btn-lang').textContent = d.langBtn;
+        document.getElementById('btn-theme').textContent = theme === 'light' ? d.themeDark : d.themeLight;
+      }
+
+      document.getElementById('btn-lang').addEventListener('click', () => { lang = lang === 'he' ? 'en' : 'he'; applyLang(); });
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        theme = theme === 'light' ? 'dark' : 'light';
+        if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        else document.documentElement.removeAttribute('data-theme');
+        applyLang();
+      });
+    })();
+  </script>
+</body>
+</html>
