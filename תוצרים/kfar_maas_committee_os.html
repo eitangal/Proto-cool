@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ועד מקומי כפר מעש | מערכת ניהול וזיכרון ארגוני</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --primary-text: #ffffff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #334155;
+      --border-soft: #1f2937;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --primary-text: #ffffff;
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Heebo", "Rubik", Arial, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 20px 48px;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(29, 78, 216, 0.25);
+    }
+
+    .brand-sub {
+      margin: 4px 0 0;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: var(--primary-text);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 8px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .nav-tab {
+      flex: 1 1 auto;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: var(--primary-text);
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Layout & Cards */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Pills & Badges */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: normal;
+      max-width: 100%;
+      line-height: 1.35;
+    }
+    .pill-blue { background: var(--primary-soft); color: var(--primary); }
+    .pill-green { background: var(--success-soft); color: var(--success); }
+    .pill-amber { background: var(--warning-soft); color: var(--warning); }
+    .pill-red { background: var(--danger-soft); color: var(--danger); }
+
+    /* Mobile-First Updates Banner (shown prominently on mobile, side panel on desktop) */
+    .updates-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .update-item {
+      border: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .update-item-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .update-item-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .update-item-desc {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Month Selector */
+    .month-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .month-btn {
+      min-height: 44px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .month-btn.active {
+      background: var(--primary);
+      color: var(--primary-text);
+      border-color: var(--primary);
+    }
+
+    .month-detail {
+      background: var(--primary-soft);
+      border: 1px solid rgba(29, 78, 216, 0.25);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .month-detail h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+
+    .month-detail ul {
+      margin: 0;
+      padding-inline-start: 22px;
+    }
+
+    .month-detail li {
+      margin-bottom: 8px;
+    }
+
+    /* Search & Ask Archive */
+    .search-box-wrap {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1 1 280px;
+      min-height: 50px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      text-align: start;
+    }
+
+    .chip-btn:hover, .chip-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .answer-box {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    /* Domain Filter Chips */
+    .domain-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    /* Tables (Desktop) -> Stacked Cards (Mobile) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.96rem;
+    }
+
+    table.clean-table th {
+      background: var(--surface-alt);
+      text-align: start;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--border);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    table.clean-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    table.clean-table tr:hover td {
+      background: var(--surface-alt);
+    }
+
+    .mobile-cards-list {
+      display: none;
+    }
+
+    /* Progress Bars */
+    .bar-row {
+      margin-bottom: 14px;
+    }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 5px;
+      font-size: 0.96rem;
+    }
+    .bar-track {
+      height: 12px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+
+    /* Checklist */
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-alt);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .checklist-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 780px;
+      width: 100%;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      padding: 16px 20px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* Trust Footer */
+    .trust-footer {
+      margin-top: 26px;
+      background: var(--success-soft);
+      border: 1px solid rgba(21, 128, 61, 0.25);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.94rem;
+    }
+
+    /* Mobile Responsive Rules (< 768px): Simplified "Quick Updates & Field" Experience */
+    .mobile-only-updates-first { display: block; }
+
+    @media (max-width: 1023px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-cards { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 767px) {
+      .container { padding: 12px 12px 36px; }
+      .app-header { padding: 14px; }
+      .brand-title { font-size: 1.25rem; }
+      .nav-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .nav-tab { font-size: 0.94rem; padding: 10px 8px; }
+      .grid-4 { grid-template-columns: 1fr; gap: 10px; }
+      .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+      /* On mobile, hide wide tables and show stacked readable cards */
+      .table-wrap { display: none; }
+      .mobile-cards-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .mobile-data-card {
+        background: var(--surface-alt);
+        border: 1px solid var(--border-soft);
+        border-radius: 12px;
+        padding: 14px;
+      }
+      .mobile-data-card-title {
+        font-weight: 800;
+        font-size: 1.04rem;
+        margin-bottom: 6px;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .mobile-data-card-meta {
+        font-size: 0.92rem;
+        color: var(--text-muted);
+      }
+      /* Reorder home grid on mobile so Updates come FIRST */
+      .home-reorder {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 16px;
+      }
+    }
+
+    @media print {
+      .nav-tabs, .header-actions, .preset-chips, .search-box-wrap, .month-grid, .domain-pills, .report-selector-grid { display: none !important; }
+      body { background: #fff; color: #000; font-size: 12pt; }
+      .card, .kpi-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
+
+    /* Reports by Request */
+    .report-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .report-selector-btn {
+      text-align: start;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--border-soft);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .report-selector-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .report-selector-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.15);
+    }
+    .report-request-box {
+      background: var(--primary-soft);
+      border: 1px solid rgba(29, 78, 216, 0.3);
+      border-inline-start: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .report-result-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .report-result-box h3 {
+      margin: 18px 0 8px;
+      font-size: 1.15rem;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 4px;
+    }
+    .report-result-box ul {
+      margin: 6px 0 12px;
+      padding-inline-start: 22px;
+    }
+    .report-result-box li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="app-header">
+      <div>
+        <h1 class="brand-title">
+          <span>🏡 ועד מקומי כפר מעש</span>
+          <span class="brand-badge">זיכרון ארגוני וניהול שוטף</span>
+        </h1>
+        <p class="brand-sub">כל ההחלטות, התקציבים, התזכורות העונתיות והתב"ע במקום אחד — פשוט, ברור ונגיש מכל מכשיר</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-print" type="button" class="btn" title="הדפסה או שמירה כ-PDF">🖨️ הדפסת דוח</button>
+        <button id="btn-theme" type="button" class="btn" title="החלפת מצב תצוגה">🌙 מצב כהה</button>
+      </div>
+    </header>
+
+    <!-- Primary Navigation -->
+    <nav class="nav-tabs" aria-label="תפריט ראשי">
+      <button class="nav-tab active" data-tab="home">📋 תמונת מצב והחודש</button>
+      <button class="nav-tab" data-tab="ask">🔍 שאל את הארכיון</button>
+      <button class="nav-tab" data-tab="reports">📊 דוחות לפי בקשה</button>
+      <button class="nav-tab" data-tab="domains">🗂️ חתכי פעילות (7)</button>
+      <button class="nav-tab" data-tab="budget">💰 תקציב וספקים</button>
+      <button class="nav-tab" data-tab="protocols">📁 פרוטוקולים ותבניות</button>
+    </nav>
+
+    <!-- TAB 1: HOME / DASHBOARD + MOBILE UPDATES -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="grid-4">
+        <div class="kpi-card">
+          <span class="kpi-label">תקציב שנתי מאושר (2026)</span>
+          <span class="kpi-value">1,502,777 ₪</span>
+          <span class="kpi-note">ניצול 52% עד יוני • יציב מול 2025</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">ישיבות ופרוטוקולים השנה</span>
+          <span class="kpi-value">6 מתוך 10</span>
+          <span class="kpi-note">ינואר–אוקטובר 2026 (חובת מינימום 10/שנה)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">התב"ע המרכזית (שד/100/1060)</span>
+          <span class="kpi-value">105 יח"ד</span>
+          <span class="kpi-note">במילוי תנאים להפקדה (עדכון 10/2026)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">ארנונה מתוכננת ל-2027</span>
+          <span class="kpi-value">16.29 ₪/מ"ר</span>
+          <span class="kpi-note">עלייה מ-14.29 ₪ (+78–85 אלף ₪/שנה)</span>
+        </div>
+      </div>
+
+      <div class="grid-2 home-reorder">
+        <!-- Seasonal Compass -->
+        <div class="card">
+          <h2 class="card-title">
+            <span>📅 מצפן שנתי לוועד — "מה חשוב החודש?"</span>
+            <span class="pill pill-blue">תזכורות והנחיות מעשיות</span>
+          </h2>
+          <p style="margin: 0 0 14px; color: var(--text-muted); font-size: 0.96rem;">
+            בחרו חודש כדי לראות את המשימות הקבועות, האישורים הנדרשים והיסטוריית ההיערכות של הכפר:
+          </p>
+          <div class="month-grid" id="month-grid"></div>
+          <div class="month-detail" id="month-detail"></div>
+        </div>
+
+        <!-- Quick Updates Feed (Shown FIRST on Mobile!) -->
+        <div class="card">
+          <h2 class="card-title">
+            <span>🔔 עדכונים פתוחים למעקב</span>
+            <span class="pill pill-amber">4 נושאים פעילים</span>
+          </h2>
+          <div class="updates-list">
+            <div class="update-item">
+              <div class="update-item-head">
+                <span class="update-item-title">הידברות מול ועד האגודה החדש</span>
+                <span class="pill pill-red">דחוף</span>
+              </div>
+              <p class="update-item-desc">תיאום מפגש ב-5 עוגנים: תב"ע (משקי עזר), שטחים ציבוריים, שערים חקלאיים, בית עלמין ועגלת הקפה.</p>
+            </div>
+            <div class="update-item">
+              <div class="update-item-head">
+                <span class="update-item-title">גיוס פקח יישובי משותף</span>
+                <span class="pill pill-amber">בתהליך</span>
+              </div>
+              <p class="update-item-desc">תקציב ~7,500 ₪/חודש (חלוקה מול המועצה). המועמד הקודם פרש — נמשך איתור מועמד בעל סמכות אכיפה.</p>
+            </div>
+            <div class="update-item">
+              <div class="update-item-head">
+                <span class="update-item-title">ניקוז אילת פינת השלושה</span>
+                <span class="pill pill-blue">מעקב מועצה</span>
+              </div>
+              <p class="update-item-desc">הקולטן (~25,000 ₪) לא הספיק. התחייבות מנכ"ל וראשת המועצה לכתב"ר מיוחד לטיפול יסודי.</p>
+            </div>
+            <div class="update-item">
+              <div class="update-item-head">
+                <span class="update-item-title">איוש חבר ועד ודוברות</span>
+                <span class="pill pill-green">בקידום</span>
+              </div>
+              <p class="update-item-desc">איתור מחליף/ה למיכל מזרחי בוועד, ובחינת שירותי דוברות לשיפור התקשורת מול התושבים.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ASK THE ARCHIVE -->
+    <section id="tab-ask" class="tab-panel">
+      <div class="card" style="margin-bottom: 18px;">
+        <h2 class="card-title">🔍 שאל את הזיכרון הארגוני של הכפר</h2>
+        <p style="margin: 0 0 14px; color: var(--text-muted);">
+          הקלידו שאלה או מילת חיפוש (למשל: "ירוק לעד", "שער", "ט״ו בשבט", "אנ״מ אונו") — או לחצו על אחת השאלות המוכנות:
+        </p>
+        <div class="search-box-wrap">
+          <input id="archive-search" type="search" class="search-input" placeholder="לדוגמה: כמה עלה אירוע ט״ו בשבט? או: מה הסטטוס של כביש התקווה?" />
+          <button id="btn-search-go" type="button" class="btn btn-primary">חפש בארכיון</button>
+        </div>
+
+        <div class="preset-chips" id="preset-chips"></div>
+      </div>
+
+      <div id="ask-result-area"></div>
+    </section>
+
+    <!-- TAB 3: 7 DOMAINS -->
+    <section id="tab-domains" class="tab-panel">
+      <div class="card" style="margin-bottom: 18px;">
+        <h2 class="card-title">🗂️ חתכי הפעילות של הוועד המקומי</h2>
+        <p style="margin: 0 0 14px; color: var(--text-muted);">
+          בחרו תחום כדי לראות את עיקרי ההחלטות, העלויות והמשימות הפתוחות מתוך פרוטוקולי 2026:
+        </p>
+        <div class="domain-pills" id="domain-pills"></div>
+      </div>
+      <div class="grid-cards" id="domain-cards"></div>
+    </section>
+
+    <!-- TAB 4: BUDGET & VENDORS -->
+    <section id="tab-budget" class="tab-panel">
+      <div class="grid-2" style="margin-bottom: 18px;">
+        <div class="card">
+          <h2 class="card-title">
+            <span>📊 התפלגות הכנסות תקציב 2026</span>
+            <span class="pill pill-blue">סה"כ 1,502,777 ₪</span>
+          </h2>
+          <div id="budget-bars"></div>
+          <p style="margin: 12px 0 0; font-size: 0.9rem; color: var(--text-muted);">
+            * הנהלה וכלליות: 326,777 ₪ | שירותים מקומיים: 1,176,000 ₪ | הנחות מיסי ועד: 97,239 ₪ (עלייה מ-84,941 ₪ ב-2025).
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">
+            <span>📈 בקשת העלאת ארנונה 2027</span>
+            <span class="pill pill-green">אושר פה אחד (01.06)</span>
+          </h2>
+          <div class="updates-list">
+            <div class="update-item">
+              <div class="update-item-head">
+                <span class="update-item-title">תעריף נוכחי (2026) ← מבוקש (2027)</span>
+                <span class="pill pill-blue">14.29 ← 16.29 ₪/מ"ר</span>
+              </div>
+              <p class="update-item-desc">כולל עדכון חוקי של 3.05% + תוספת חריגה של 1.56 ₪/מ"ר. בקשת כפר מעש היא הנמוכה במועצה.</p>
+            </div>
+            <div class="update-item">
+              <div class="update-item-head">
+                <span class="update-item-title">צפי תוספת הכנסה שנתית</span>
+                <span class="pill pill-green">+78–85 אלף ₪ ברוטו</span>
+              </div>
+              <p class="update-item-desc">חיוני לאיזון התייקרות המים, החשמל והגזם ולמימון פרויקטים ב-2027 (מגרש ספורט, כניסה לכפר, מוזיאון).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">
+          <span>🧾 ספקים, התחייבויות והיסטוריית עלויות (2026)</span>
+          <span class="pill pill-blue">שקיפות ומעקב מחירים</span>
+        </h2>
+        <div class="table-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>נושא / ספק</th>
+                <th>תחום</th>
+                <th>סכום / תעריף</th>
+                <th>מועד אישור</th>
+                <th>פירוט והחלטת ועד</th>
+              </tr>
+            </thead>
+            <tbody id="vendors-tbody"></tbody>
+          </table>
+        </div>
+        <div class="mobile-cards-list" id="vendors-mobile"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PROTOCOLS & PLAYBOOKS -->
+    <section id="tab-protocols" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">
+            <span>📁 תיק פרוטוקולים ומסמכים (2026)</span>
+            <span class="pill pill-blue">6 ישיבות מתועדות</span>
+          </h2>
+          <p style="margin: 0 0 14px; color: var(--text-muted); font-size: 0.95rem;">
+            לחצו על כל מסמך לצפייה בעיקרי ההחלטות והנתונים מתוך הישיבה:
+          </p>
+          <div class="updates-list" id="protocols-list"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">
+            <span>✅ תבניות אירועים ("פלייבוק לוועד")</span>
+            <span class="pill pill-green">שמירת ידע בין חילופי ועד</span>
+          </h2>
+          <p style="margin: 0 0 12px; color: var(--text-muted); font-size: 0.95rem;">
+            רשימות תיוג מוכנות כדי שגם כשאחראי מתחלף, כל האישורים והספקים נשמרים:
+          </p>
+          <div class="domain-pills" id="playbook-tabs"></div>
+          <div id="playbook-content"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: GENERATED REPORTS BY REQUEST (תוצרים) -->
+    <section id="tab-reports" class="tab-panel">
+      <div class="card" style="margin-bottom: 18px;">
+        <h2 class="card-title">
+          <span>📊 דוחות שהופקו במערכת לפי בקשה</span>
+          <span class="pill pill-blue">5 דוחות מתיקיית התוצרים (2026)</span>
+        </h2>
+        <p style="margin: 0 0 14px; color: var(--text-muted);">
+          בחרו בקשה מהרשימה כדי לראות את הבקשה שהופנתה למערכת ואת הדוח המלא שנוצר מתוך הפרוטוקולים, התקציב והמסמכים:
+        </p>
+        <div class="report-selector-grid" id="report-selector-grid"></div>
+      </div>
+      <div id="report-viewer-area"></div>
+    </section>
+
+    <!-- Trust & Data Ownership Footer -->
+    <footer class="trust-footer">
+      <div>
+        <strong>🔒 בעלות מלאה על המידע:</strong> כל הפרוטוקולים, הספקים והמסמכים שייכים בלעדית לוועד המקומי כפר מעש ונשמרים אצלו. מידע רגיש מופרד ומאובטח.
+      </div>
+      <div>
+        <strong>⚖️ ציות ותיעוד:</strong> תיעוד שוטף של ישיבות הוועד (מינימום 10 ישיבות חודשיות בשנה כנדרש בדין).
+      </div>
+    </footer>
+  </div>
+
+  <!-- Source Reader Modal -->
+  <div id="source-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="modal-title" style="font-size: 1.12rem;">מקור מלא</strong>
+        <button id="btn-close-modal" type="button" class="btn">✕ סגור</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- 1. REAL GROUNDED DATA FROM KFAR MAAS (2026) ---
+      const MONTHS_DATA = [
+        {
+          id: 1, name: 'ינואר',
+          title: 'ינואר — אישור תקציב שנתי, חירום והיערכות לט"ו בשבט',
+          items: [
+            'אישור תקציב שנתי מאוזן לוועד המקומי (ב-2026 אושר פה אחד: 1,502,777 ₪).',
+            'ריענון חמ"ל יישובי, מלאי חירום ותיאום מול צח"י וכיתת הכוננות.',
+            'אישור תקציב ומיקום לאירוע ט"ו בשבט (כ-7,000 ₪).',
+            'התחלת פיילוט תברואה וחניה ברחוב אילת (סימון X ופינוי בימי שני).'
+          ]
+        },
+        {
+          id: 2, name: 'פברואר',
+          title: 'פברואר — פורים, בטיחות אירועים והתנגדויות תכנון',
+          items: [
+            'בדיקת תבנית בטיחות למסיבות פורים: אישורי משטרה, כיבוי אש, מד"א ומהנדס חשמל.',
+            'קבלת החלטה מפורשת על הגבלת אלכוהול, שעות מוזיקה (DJ) ואבטחה.',
+            'מעקב סטטוס תכניות נקודתיות (למשל פיצול מגרש מנחלה 124 — הפקדה להתנגדויות).'
+          ]
+        },
+        {
+          id: 3, name: 'מרץ',
+          title: 'מרץ — היערכות לפסח ותחילת שיח מול הנהגת האגודה',
+          items: [
+            'תיאום ניקיון וגזם מוגבר לקראת חג הפסח.',
+            'מעקב מול ועד האגודה הנבחר (5 נושאים מרכזיים: תב"ע, שטחים ציבוריים, שערים, בית עלמין, עגלת קפה).'
+          ]
+        },
+        {
+          id: 4, name: 'אפריל',
+          title: 'אפריל — יום הזיכרון, שערים חקלאיים וייצוג משפטי',
+          items: [
+            'הפעלת תבנית טקס יום הזיכרון: הגברה, תאורה, בטיחות, כיסאות/ציוד, שירים ומוכנות להקלטה/שידור.',
+            'מעקב תקציב ייעוץ משפטי תב"ע (עו"ד ורד מאירוביץ — 40,000 ₪ בחלוקה 50/50 מול האגודה).',
+            'מעקב התחייבות לשער חקלאי מסיבי (עד 25,000 ₪).'
+          ]
+        },
+        {
+          id: 5, name: 'מאי',
+          title: 'מאי — סקר מדידות ארנונה ותיקוני תשתיות לפני קיץ',
+          items: [
+            'בדיקת חישובי סקר המדידות מול המועצה והיערכות לימי בירור והשגות לתושבים.',
+            'סיור תשתיות ותמרורים: תיקוני מדרכות והחלפת תמרורים דהויים/עקומים.'
+          ]
+        },
+        {
+          id: 6, name: 'יוני',
+          title: 'יוני — עונת דליקות, בקרת תקציב חצי-שנתית וארנונה',
+          items: [
+            'היערכות דחופה לעונת דליקות: תזכורת לאישורי בטיחות/אסיימפש, מינימום נדרש והשוואת מחירי ספקים משנים קודמות.',
+            'דוח תקציב מול ביצוע חצי-שנתי (ביוני 2026: 52% ניצול, ~102 אלף הוצאה מול 117 אלף הכנסה לחודש).',
+            'הגשת בקשה מנומקת למועצה ולמשרדי הפנים/אוצר לגבי תעריף הארנונה לשנה הבאה.'
+          ]
+        },
+        {
+          id: 7, name: 'יולי',
+          title: 'יולי — קליטת חיובי ארנונה מעודכנים ופעילות קיץ לנוער',
+          items: [
+            'ליווי תושבים מול המועצה בחיובי יולי המעודכנים והסדרת טופס 4 לנכסים חדשים.',
+            'הפעלת תכנית קיץ לילדים ונוער בשיתוף המדב"ית ומועדון הנוער.'
+          ]
+        },
+        {
+          id: 8, name: 'אוגוסט',
+          title: 'אוגוסט — חזרה לשנת הלימודים ועולים לכיתה א׳',
+          items: [
+            'ארגון אירוע עולים לכיתה א׳ ופעילויות סוף חופש גדול.',
+            'אישור מתווה דו-שבועי של קבוצת "ילדים ונוער" (שולחנות עגולים) ותקצוב מדב"ית.',
+            'בדיקת מצב הידברות מול ועד האגודה בנושא תב"ע ומשקי עזר.'
+          ]
+        },
+        {
+          id: 9, name: 'ספטמבר',
+          title: 'ספטמבר — חגי תשרי, הרמת כוסית וסטטוס קוו בתי כנסת',
+          items: [
+            'הפקת הרמת כוסית לראש השנה ואירועי סוכות קהילתיים.',
+            'תיאום מוקדם מול נציגי שני בתי הכנסת (שמירת הסטטוס קוו: מזרחי בימי חול, שניהם בסופי שבוע).'
+          ]
+        },
+        {
+          id: 10, name: 'אוקטובר',
+          title: 'אוקטובר — חוזי גינון, מיפוי פרויקטים לשנה הבאה',
+          items: [
+            'משא ומתן וחידוש הסכם חצרנות וגינון ("ירוק לעד": אושרה תוספת מבוקרת של 1,000 ₪ + מע"מ בלבד).',
+            'מיפוי פרויקטים לשנה הבאה: מגרש ספורט, פיתוח אזור הסופר והאילנות, כניסה לכפר ומוזיאון כפר מעש.',
+            'עדכון מעקב תב"ע במערכת המידע התכנוני.'
+          ]
+        },
+        {
+          id: 11, name: 'נובמבר',
+          title: 'נובמבר — מוכנות לחורף וניקוז',
+          items: [
+            'בדיקת קולטני ניקוז ומובילים (בדגש על מוקד רחוב אילת פינת השלושה) לפני גשמים כבדים.',
+            'בדיקת תקינות תאורת רחוב וגנרטור חירום.'
+          ]
+        },
+        {
+          id: 12, name: 'דצמבר',
+          title: 'דצמבר — חנוכה, מצעד לפידים וסגירת שנת תקציב',
+          items: [
+            'הפקת חנוכה ומצעד לפידים לפי תבנית קבועה: מספר ילדים, סוג לפידים, מד"א, בטיחות ומדריך נוער.',
+            'ספירת פרוטוקולים שנתית (וידוא עמידה במינימום 10 ישיבות) והכנת טיוטת תקציב לשנה החדשה.'
+          ]
+        }
+      ];
+
+      const PRESET_QA = [
+        {
+          q: 'כמה עלה אירוע ט"ו בשבט ומתי אושר?',
+          answer: 'אירוע ט"ו בשבט (שהתקיים ב-06.02.2026) אושר בתקציב של כ-<strong>7,000 ₪</strong>.',
+          source: 'פרוטוקול 21.01.2026',
+          docId: 'p1'
+        },
+        {
+          q: 'מה הוחלט מול קבלן הגינון "ירוק לעד"?',
+          answer: 'הקבלן ביקש תוספת של 2,000 ₪ + מע"מ לחודש. לאחר מו"מ אושרה פה אחד תוספת של <strong>1,000 ₪ + מע"מ לחודש בלבד</strong> ללא שינוי בהיקף השירותים (לצד בדיקת חיסכון קל במים).',
+          source: 'פרוטוקול 06.10.2026',
+          docId: 'p6'
+        },
+        {
+          q: 'מה הסטטוס של תכנית המתאר (שד/100/1060)?',
+          answer: 'תכנית המתאר של כפר מעש (<strong>417-0781617 / שד/100/1060</strong>, 662 דונם, תוספת <strong>105 יח"ד</strong> בנחלות וזכויות מסחר במבני ציבור) מצויה נכון לאוקטובר 2026 בשלב <strong>"במילוי תנאים להפקדה"</strong> לאחר החלטת המחוזית מ-12/2025.',
+          source: 'תב״ע ופרויקטים בכפר מעש (10/2026)',
+          docId: 'taba'
+        },
+        {
+          q: 'מה ההחלטה לגבי העלאת הארנונה ב-2027?',
+          answer: 'אושרה פה אחד פנייה למועצה ולשרי הפנים והאוצר להעלאת תעריף המגורים מ-<strong>14.29 ₪ ל-16.29 ₪/מ"ר</strong> (כולל 3.05% עדכון חוקי + 1.56 ₪ העלאה חריגה). צפי לתוספת של <strong>78–85 אלף ₪ ברוטו לשנה</strong>.',
+          source: 'פרוטוקול 01.06.2026',
+          docId: 'p3'
+        },
+        {
+          q: 'מה סוכם לגבי הפקח היישובי וביטחון הכפר?',
+          answer: 'אושר עקרונית לקדם העסקת פורש משטרה בעל סמכות אכיפה כפולה בעלות מעסיק של כ-<strong>7,500 ₪/חודש</strong> (בחלוקה מבוקשת מול המועצה). המועמד הראשון מצא עבודה אחרת ונמשך איתור מועמד מתאים.',
+          source: 'פרוטוקולים 15.06 ו-11.08.2026',
+          docId: 'p4'
+        },
+        {
+          q: 'מה הקו האדום והסטטוס קוו בבתי הכנסת?',
+          answer: 'הוועד קבע כי <strong>אלימות היא קו אדום</strong> (בעקבות אירועי החגים וצווי ההרחקה), הדגיש את שימור הסטטוס קוו (בית הכנסת המזרחי פעיל בימי חול ושניהם בסופי שבוע), והוביל למפגש הידברות עם רב המועצה ללא התערבות הלכתית.',
+          source: 'פרוטוקול 06.10.2026',
+          docId: 'p6'
+        }
+      ];
+
+      const DOMAINS = [
+        {
+          id: 'all', name: 'הכל (7 תחומים)',
+        },
+        {
+          id: 'security', name: '🛡️ ביטחון וחירום',
+          status: 'במעקב גיוס', pill: 'pill-amber',
+          summary: 'חיזוק החמ"ל, צח"י וכיתת הכוננות, ניידת שמירה (370,077 ₪ תקציב שמירה) והשמשת השער הצהוב.',
+          decisions: ['אישור עקרוני לגיוס פקח יישובי (~7,500 ₪/חודש מול המועצה).', 'בירור מיקום עמדת טעינה לניידת השמירה.']
+        },
+        {
+          id: 'infra', name: '🛣️ תשתיות, ניקוז ותחבורה',
+          status: 'מול המועצה', pill: 'pill-blue',
+          summary: 'טיפול במוקד הניקוז באילת/השלושה, תיקוני מדרכות והחלפת תמרורים, ומעקב תנועה בכביש 082.',
+          decisions: ['קולטן ב-~25,000 ₪ לא הספיק — התחייבות המועצה לכתב"ר יסודי.', 'בחירת קבלנים למדרכות והחלפת תמרורים דהויים (06/2026).']
+        },
+        {
+          id: 'taba', name: '🗺️ תב"ע ושטחים ציבוריים',
+          status: 'ממתין להידברות', pill: 'pill-red',
+          summary: 'קידום שד/100/1060 (105 יח"ד), עתירת בג"ץ 64458-03-25 נגד אנ"מ אונו (2,500 דונם), ומגעים מול האגודה.',
+          decisions: ['עו"ד ורד מאירוביץ ב-40,000 ₪ (50/50 עם האגודה).', 'דרישה להידברות ב-5 עוגנים ואי-מימון מהלכים חד-צדדיים.']
+        },
+        {
+          id: 'budget', name: '💰 תקציב, גבייה וארנונה',
+          status: 'תקציב מאוזן', pill: 'pill-green',
+          summary: 'תקציב 2026 על סך 1,502,777 ₪, ניצול 52% עד יוני, גידול בהנחות (97,239 ₪) ובקשת ארנונה 2027.',
+          decisions: ['בקשה פה אחד להעלאת ארנונה 2027 ל-16.29 ₪/מ"ר.', 'הוספת ימי בירור והשגות לתושבים בסקר המדידות + אכיפת טופס 4.']
+        },
+        {
+          id: 'community', name: '🤝 קהילה, תרבות ובתי כנסת',
+          status: 'פעיל', pill: 'pill-green',
+          summary: 'ט"ו בשבט (~7,000 ₪), שולחנות עגולים וסקר תושבים, והשבת הסדר בבתי הכנסת.',
+          decisions: ['קביעת קו אדום נגד אלימות ושמירת סטטוס קוו בבתי הכנסת.', 'מיפוי פרויקטים ל-2027: מגרש ספורט, אזור הסופר ומוזיאון.']
+        },
+        {
+          id: 'youth', name: '🎒 חינוך ונוער',
+          status: 'פעיל', pill: 'pill-green',
+          summary: 'קליטת מדב"ית חדשה (עמית שחם, אוגוסט 2026) והפעלת קבוצת "ילדים ונוער".',
+          decisions: ['מתווה פעילות דו-שבועית רב-גילאית בכפוף לתקציב ושימוש במועדון הנוער.']
+        },
+        {
+          id: 'gardening', name: '🌿 גינון ותברואה',
+          status: 'חוזה מעודכן', pill: 'pill-green',
+          summary: 'הסדרת פסולת ברחוב אילת ובקרת עלויות מול קבלן הגינון והחצרנות.',
+          decisions: ['פיילוט תלת-חודשי ברחוב אילת (פסולת בראשון, פינוי בשני).', 'אישור תוספת 1,000 ₪ + מע"מ בלבד לקבלן "ירוק לעד".']
+        }
+      ];
+
+      const VENDORS = [
+        { name: 'תקציב שנתי מאוזן 2026', domain: 'תקציב', amount: '1,502,777 ₪', date: '21.01.2026', note: 'מול 1,512,707 ₪ ב-2025; הנהלה 326,777 ₪, שירותים 1,176,000 ₪' },
+        { name: 'עו"ד ורד מאירוביץ (תב"ע)', domain: 'תב"ע', amount: '40,000 ₪', date: '28.04.2026', note: 'ייצוג משפטי משותף — חלוקה 50% ועד מקומי / 50% אגודה' },
+        { name: 'שער חקלאי מסיבי', domain: 'תב"ע וביטחון', amount: 'עד 25,000 ₪', date: '28.04.2026', note: 'התחייבות הוועד למימון שער אחד (ממתין ליישום מול האגודה)' },
+        { name: 'קולטן ניקוז אילת/השלושה', domain: 'תשתיות', amount: '~25,000 ₪', date: '2026', note: 'נמצא בלתי מספק; הוחלט על דרישה לכתב"ר מיוחד מהמועצה' },
+        { name: 'קבלן גינון "ירוק לעד"', domain: 'גינון', amount: '+1,000 ₪ + מע"מ/חודש', date: '06.10.2026', note: 'אושר פה אחד במקום 2,000 ₪ שהתבקשו, ללא שינוי היקף שירות' },
+        { name: 'גיוס פקח יישובי (מתוכנן)', domain: 'ביטחון', amount: '~7,500 ₪/חודש', date: '15.06.2026', note: 'עלות מעסיק משוערת בחלוקה מבוקשת מול המועצה' },
+        { name: 'אירוע ט"ו בשבט', domain: 'קהילה', amount: '~7,000 ₪', date: '21.01.2026', note: 'פעילות קהילתית שהתקיימה ב-06.02.2026' },
+        { name: 'עו"ד ממן (ייעוץ מקדים)', domain: 'תב"ע', amount: '~2,500 ₪', date: '21.01.2026', note: 'פגישת ייעוץ ראשונית, חלוקה בין שני הוועדים' }
+      ];
+
+      const PROTOCOLS = [
+        { id: 'p1', date: '21.01.2026', title: 'פרוטוקול ועד מקומי 21.01.2026 + נספחי תקציב', summary: 'אישור פה אחד של תקציב 2026 (1,502,777 ₪), ריענון חמ"ל, פיילוט תברואה ברחוב אילת, ייעוץ עו"ד ממן ואירוע ט"ו בשבט (~7,000 ₪).', full: 'ישיבת פתיחת שנה 21.01.2026:\n• אושר פה אחד תקציב 2026 (הכנסות 1,502,777 ₪; מיסי ועד 593,516 ₪; השתתפות מועצה 441,945 ₪; שמירה 370,077 ₪; הנחות 97,239 ₪).\n• ביטחון: הנחיה לריענון חמ"ל, מלאי חירום, צח"י וכיתת כוננות.\n• תברואה: אישור פיילוט ברחוב אילת (סימון X לפסולת בראשון ופינוי בשני).\n• תב"ע: המחוזית הסתייגה מיח"ד נוספות במשקי עזר; אושר ייעוץ עו"ד ממן (~2,500 ₪).\n• קהילה: אושר תקציב ט"ו בשבט (~7,000 ₪).' },
+        { id: 'p2', date: '28.04.2026', title: 'פרוטוקול ועד מקומי 28.04.2026', summary: 'בחירת ועד אגודה חדש, שכירת עו"ד ורד מאירוביץ (40,000 ₪ 50/50), התחייבות לשער חקלאי (עד 25,000 ₪), והפקת לקחים מיום הזיכרון.', full: 'ישיבת 28.04.2026:\n• תב"ע ואגודה: בעקבות בחירת ועד האגודה החדש (יאיר קמיר), נשכרה עו"ד ורד מאירוביץ ב-40,000 ₪ (50/50). הסכם השטחים הציבוריים נתקע בגישור.\n• שערים חקלאיים: אושרה התחייבות עד 25,000 ₪ לשער מסיבי אחד.\n• ניידת שמירה: התברר שעמדת הטעינה הותקנה שלא במיקום המסוכם — הועבר לבירור.\n• קהילה: דיון פתוח להפקת לקחים מתקשורת טקס יום הזיכרון.' },
+        { id: 'p3', date: '01.06.2026', title: 'פרוטוקול ועד מקומי 01.06.2026', summary: 'אישור פה אחד לבקשת העלאה חריגה בארנונת 2027 (מ-14.29 ל-16.29 ₪/מ"ר) והסדרת השגות מסקר המדידות.', full: 'ישיבת 01.06.2026:\n• ארנונה 2027: אושרה פה אחד פנייה למועצה ולשרי הפנים והאוצר להעלאת התעריף ל-16.29 ₪/מ"ר (3.05% חוקי + 1.56 ₪ העלאה חריגה), צפי תוספת 78–85 אלף ₪ ברוטו.\n• סקר מדידות: פעולה מול המועצה להוספת ימי בירור והשגות לתושבים לקראת חיוב יולי.' },
+        { id: 'p4', date: '15.06.2026', title: 'פרוטוקול ועד מקומי 15.06.2026', summary: 'סקירת תקציב מול ביצוע (52% ניצול), אישור עקרוני לגיוס פקח יישובי (~7,500 ₪/חודש), קבלנים למדרכות ותמרורים.', full: 'ישיבת 15.06.2026:\n• כספים: ניצול 52% עד יוני (~102 אלף הוצאה מול 117 אלף הכנסה/חודש לפני הוצאות משפטיות ותב"ע).\n• אכיפה: אושר עקרונית לקדם העסקת פורש משטרה כפקח יישובי (~7,500 ₪/חודש מול המועצה).\n• תשתיות: השלמת בחירת קבלנים לתיקוני מדרכות והחלפת תמרורים דהויים ועקומים.' },
+        { id: 'p5', date: '11.08.2026', title: 'פרוטוקול ועד מקומי 11.08.2026', summary: 'מתווה הידברות ב-5 עוגנים מול האגודה, קליטת מדב"ית חדשה (עמית שחם), ותכנית "ילדים ונוער".', full: 'ישיבת 11.08.2026:\n• מגעים מול האגודה: הוועד גיבש 5 עוגנים להידברות (תב"ע, שטחים ציבוריים, שערים, בית עלמין, עגלת קפה) והדגיש כי לא יממן מהלכים חד-צדדיים.\n• נוער: נקלטה המדב"ית עמית שחם; הוצג מתווה פעילות דו-שבועי של קבוצת "ילדים ונוער".\n• ביטחון: המועמד לפקח מצא עבודה אחרת — החיפוש נמשך.' },
+        { id: 'p6', date: '06.10.2026', title: 'פרוטוקול ועד מקומי 06.10.2026', summary: 'משבר בתי הכנסת והסטטוס קוו, מו"מ מוצלח מול "ירוק לעד" (+1,000 ₪ בלבד), ומיפוי פרויקטים ל-2027.', full: 'ישיבת 06.10.2026:\n• בתי כנסת: הוחלט כי אלימות היא קו אדום, יש לשמר את הסטטוס קוו (מזרחי בימי חול ושניהם בסופי שבוע), ונקבע מפגש הידברות עם רב המועצה.\n• גינון: "ירוק לעד" ביקש +2,000 ₪, אושר פה אחד +1,000 ₪ + מע"מ בלבד.\n• תכנון 2027: מגרש ספורט, פיתוח הסופר והאילנות, כניסה לכפר ומוזיאון כפר מעש.' },
+        { id: 'taba', date: 'אוקטובר 2026', title: 'סקירת תב"ע ופרויקטים בכפר מעש והסביבה', summary: 'תכנית מתאר שד/100/1060 (105 יח"ד), פיצול נחלה 124, אנ"מ אונו (2,500 דונם) ובג"ץ 64458-03-25, כביש 082 ותת"ל 120.', full: 'תמונת מצב תכנונית (אוקטובר 2026):\n• תכנית מתאר כפר מעש שד/100/1060 (417-0781617): 662 דונם, 105 יח"ד (דירה שלישית בנחלות) — בשלב "במילוי תנאים להפקדה".\n• פיצול מגרש מנחלה 124 (417-1336734): הפקדה להתנגדויות.\n• אנ"מ אונו: 2,500 דונם (עד 15% פיתוח עירוני) — 223 מתנגדים; בג"ץ 64458-03-25 של כפר מעש ודרום השרון תלוי ועומד.\n• כביש התקווה (082) ותת"ל 120 (מסוף גת רימון): מעקב עומסי תנועה וחיבור ל-471.' }
+      ];
+
+      const PLAYBOOKS = [
+        {
+          id: 'hanukkah', label: '🕎 חנוכה ומצעד לפידים',
+          steps: [
+            'ספירת צפי משתתפים (מספר ילדים והורים) וקביעת סוג לפידים בטיחותיים.',
+            'תיאום מדריך נוער / מדב"ית וליווי מתנדבי מד"א לאורך המסלול.',
+            'אישורי בטיחות: כיבוי אש, משטרה ומהנדס חשמל (באירוע מרכזי).',
+            'החלטה מראש על כיבוד/סופגניות, מוזיקה, הגברה ועלויות ספקים משנים קודמות.'
+          ]
+        },
+        {
+          id: 'memorial', label: '🕯️ טקס יום הזיכרון',
+          steps: [
+            'הכנת רשימת ציוד קבועה: כיסאות, הצללה/תאורה, גנרטור גיבוי והגברה.',
+            'תיאום תוכן מוקדם: רשימת שירים, כיתוב ומצגת, והיערכות לגרסה מוקלטת במקרה חירום.',
+            'תיאום בטיחות ואבטחה בכניסה למתחם.',
+            'הפצת הודעה ברורה לתושבים מראש למניעת פערי תקשורת.'
+          ]
+        },
+        {
+          id: 'fires', label: '🔥 היערכות לעונת דליקות (יוני)',
+          steps: [
+            'בדיקת הנחיות כיבוי אש ומינימום נדרש לשטחים פתוחים וחקלאיים.',
+            'שליפת רשימת ספקי חישוף עשבייה משנים קודמות והשוואת מחירים.',
+            'ריענון גישה לברזי כיבוי ושערים חקלאיים עם כיתת הכוננות.'
+          ]
+        }
+      ];
+
+      // --- 2. STATE & HELPERS ---
+      const state = {
+        activeTab: 'home',
+        activeMonth: 12,
+        activeDomain: 'all',
+        activePlaybook: 'hanukkah',
+        theme: 'light'
+      };
+
+      function el(id) { return document.getElementById(id); }
+
+      // Theme Toggle
+      el('btn-theme').addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        if (state.theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          el('btn-theme').textContent = '☀️ מצב בהיר';
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          el('btn-theme').textContent = '🌙 מצב כהה';
+        }
+      });
+
+      // Print
+      el('btn-print').addEventListener('click', () => window.print());
+
+      // Tabs
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          el('tab-' + btn.dataset.tab).classList.add('active');
+          state.activeTab = btn.dataset.tab;
+        });
+      });
+
+      // --- 3. RENDER MONTHS ---
+      function renderMonths() {
+        const grid = el('month-grid');
+        grid.innerHTML = MONTHS_DATA.map(m =>
+          `<button type="button" class="month-btn ${m.id === state.activeMonth ? 'active' : ''}" data-month="${m.id}">${m.name}</button>`
+        ).join('');
+        grid.querySelectorAll('.month-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.activeMonth = Number(b.dataset.month);
+            renderMonths();
+          });
+        });
+        const cur = MONTHS_DATA.find(m => m.id === state.activeMonth);
+        el('month-detail').innerHTML = `
+          <h3>${cur.title}</h3>
+          <ul>${cur.items.map(i => `<li>${i}</li>`).join('')}</ul>
+        `;
+      }
+
+      // --- 4. RENDER ASK ARCHIVE ---
+      function openDocModal(docId) {
+        const doc = PROTOCOLS.find(p => p.id === docId) || PROTOCOLS[0];
+        el('modal-title').textContent = doc.title;
+        el('modal-body').innerHTML = `<p style="white-space: pre-line; margin: 0;">${doc.full}</p>`;
+        el('source-modal').classList.add('open');
+      }
+
+      el('btn-close-modal').addEventListener('click', () => el('source-modal').classList.remove('open'));
+      el('source-modal').addEventListener('click', (e) => {
+        if (e.target === el('source-modal')) el('source-modal').classList.remove('open');
+      });
+
+      function renderPresetChips() {
+        const wrap = el('preset-chips');
+        wrap.innerHTML = PRESET_QA.map((item, idx) =>
+          `<button type="button" class="chip-btn" data-qa="${idx}">${item.q}</button>`
+        ).join('');
+        wrap.querySelectorAll('.chip-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const item = PRESET_QA[Number(b.dataset.qa)];
+            el('archive-search').value = item.q;
+            showAnswerCard(item.q, item.answer, item.source, item.docId);
+          });
+        });
+      }
+
+      function showAnswerCard(title, htmlBody, sourceLabel, docId) {
+        el('ask-result-area').innerHTML = `
+          <div class="answer-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+              <strong style="font-size:1.12rem; color:var(--primary);">${title}</strong>
+              <span class="pill pill-blue">${sourceLabel}</span>
+            </div>
+            <p style="margin:0 0 14px; font-size:1.05rem;">${htmlBody}</p>
+            <button type="button" class="btn" id="btn-open-cited">📄 הצג מקור מלא</button>
+          </div>
+        `;
+        el('btn-open-cited').addEventListener('click', () => openDocModal(docId));
+      }
+
+      function runFreeSearch() {
+        const q = el('archive-search').value.trim();
+        if (!q) return;
+        const preset = PRESET_QA.find(p => p.q === q);
+        if (preset) {
+          showAnswerCard(preset.q, preset.answer, preset.source, preset.docId);
+          return;
+        }
+        const matches = [];
+        PROTOCOLS.forEach(p => {
+          if (p.title.includes(q) || p.summary.includes(q) || p.full.includes(q)) {
+            matches.push({ title: p.title, text: p.summary, docId: p.id, badge: p.date });
+          }
+        });
+        VENDORS.forEach(v => {
+          if (v.name.includes(q) || v.note.includes(q) || v.amount.includes(q)) {
+            matches.push({ title: `${v.name} — ${v.amount}`, text: v.note, docId: 'p1', badge: v.date });
+          }
+        });
+        if (!matches.length) {
+          el('ask-result-area').innerHTML = `
+            <div class="card">
+              <strong>לא נמצאו תוצאות מדויקות עבור "${q}".</strong>
+              <p style="margin:6px 0 0; color:var(--text-muted);">נסו מילות מפתח קצרות כמו: ארנונה, ירוק לעד, שער, תב"ע, פקח, ניקוז או בתי כנסת.</p>
+            </div>`;
+          return;
+        }
+        el('ask-result-area').innerHTML = `<div class="updates-list">${matches.map(m => `
+          <div class="card">
+            <div class="update-item-head">
+              <strong class="update-item-title">${m.title}</strong>
+              <span class="pill pill-blue">${m.badge}</span>
+            </div>
+            <p style="margin:0 0 10px;">${m.text}</p>
+            <button type="button" class="btn" data-doc="${m.docId}">📄 פתח מסמך מקור</button>
+          </div>`).join('')}</div>`;
+        el('ask-result-area').querySelectorAll('[data-doc]').forEach(b => {
+          b.addEventListener('click', () => openDocModal(b.dataset.doc));
+        });
+      }
+
+      el('btn-search-go').addEventListener('click', runFreeSearch);
+      el('archive-search').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') runFreeSearch();
+      });
+
+      // --- 5. RENDER 7 DOMAINS ---
+      function renderDomains() {
+        el('domain-pills').innerHTML = DOMAINS.map(d =>
+          `<button type="button" class="chip-btn ${d.id === state.activeDomain ? 'active' : ''}" data-dom="${d.id}">${d.name}</button>`
+        ).join('');
+        el('domain-pills').querySelectorAll('.chip-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.activeDomain = b.dataset.dom;
+            renderDomains();
+          });
+        });
+        const list = DOMAINS.filter(d => d.id !== 'all' && (state.activeDomain === 'all' || d.id === state.activeDomain));
+        el('domain-cards').innerHTML = list.map(d => `
+          <div class="card">
+            <h3 class="card-title">
+              <span>${d.name}</span>
+              <span class="pill ${d.pill}">${d.status}</span>
+            </h3>
+            <p style="margin:0 0 12px;">${d.summary}</p>
+            <strong style="font-size:0.94rem;">החלטות ונקודות מפתח:</strong>
+            <ul style="margin:6px 0 0; padding-inline-start:20px; color:var(--text-muted);">
+              ${d.decisions.map(x => `<li style="margin-bottom:4px;">${x}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('');
+      }
+
+      // --- 6. RENDER BUDGET & VENDORS ---
+      function renderBudget() {
+        const items = [
+          { label: 'מיסי ועד (ללא הנחות)', val: 593516, pct: 39.5 },
+          { label: 'השתתפות המועצה', val: 441945, pct: 29.4 },
+          { label: 'שמירה וביטחון', val: 370077, pct: 24.6 },
+          { label: 'הנחות מיסי ועד', val: 97239, pct: 6.5 }
+        ];
+        el('budget-bars').innerHTML = items.map(i => `
+          <div class="bar-row">
+            <div class="bar-head">
+              <span>${i.label}</span>
+              <span>${i.val.toLocaleString('he-IL')} ₪ (${i.pct}%)</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${i.pct}%;"></div></div>
+          </div>
+        `).join('');
+
+        el('vendors-tbody').innerHTML = VENDORS.map(v => `
+          <tr>
+            <td><strong>${v.name}</strong></td>
+            <td><span class="pill pill-blue">${v.domain}</span></td>
+            <td style="white-space:nowrap; font-weight:700;">${v.amount}</td>
+            <td style="white-space:nowrap;">${v.date}</td>
+            <td>${v.note}</td>
+          </tr>
+        `).join('');
+
+        el('vendors-mobile').innerHTML = VENDORS.map(v => `
+          <div class="mobile-data-card">
+            <div class="mobile-data-card-title">
+              <span>${v.name}</span>
+              <span class="pill pill-blue">${v.amount}</span>
+            </div>
+            <div class="mobile-data-card-meta">${v.domain} • ${v.date}</div>
+            <p style="margin:6px 0 0; font-size:0.95rem;">${v.note}</p>
+          </div>
+        `).join('');
+      }
+
+      // --- 7. RENDER PROTOCOLS & PLAYBOOKS ---
+      function renderProtocols() {
+        el('protocols-list').innerHTML = PROTOCOLS.map(p => `
+          <div class="update-item">
+            <div class="update-item-head">
+              <span class="update-item-title">${p.title}</span>
+              <span class="pill pill-blue">${p.date}</span>
+            </div>
+            <p class="update-item-desc" style="margin-bottom:10px;">${p.summary}</p>
+            <button type="button" class="btn" data-open-doc="${p.id}">📖 קרא תקציר מפורט</button>
+          </div>
+        `).join('');
+        el('protocols-list').querySelectorAll('[data-open-doc]').forEach(b => {
+          b.addEventListener('click', () => openDocModal(b.dataset.openDoc));
+        });
+      }
+
+      function renderPlaybooks() {
+        el('playbook-tabs').innerHTML = PLAYBOOKS.map(pb =>
+          `<button type="button" class="chip-btn ${pb.id === state.activePlaybook ? 'active' : ''}" data-pb="${pb.id}">${pb.label}</button>`
+        ).join('');
+        el('playbook-tabs').querySelectorAll('[data-pb]').forEach(b => {
+          b.addEventListener('click', () => {
+            state.activePlaybook = b.dataset.pb;
+            renderPlaybooks();
+          });
+        });
+        const cur = PLAYBOOKS.find(pb => pb.id === state.activePlaybook);
+        el('playbook-content').innerHTML = cur.steps.map(s => `
+          <label class="checklist-item">
+            <input type="checkbox" />
+            <span>${s}</span>
+          </label>
+        `).join('');
+      }
+
+      // --- 8. GENERATED REPORTS BY REQUEST (תוצרים) ---
+      const REPORTS_DATA = [
+        {
+          id: 'achievements',
+          shortTitle: 'הישגי הוועד לתושבים',
+          badge: 'הצגה לתושבים 2026',
+          request: 'הכן סיכום בהיר של הישגי הוועד המקומי ועיקרי העשייה (ינואר–אוקטובר 2026) להצגה שקופה לתושבי כפר מעש.',
+          sources: '6 פרוטוקולים (21.01–06.10.2026) + נספחי תקציב 2026',
+          title: 'הישגי הוועד המקומי ועיקרי העשייה – הצגה לתושבים (2026)',
+          html: `
+            <p><strong>תמצית לתושבים:</strong> לאורך שנת 2026 פעל הוועד המקומי לשמר ולשפר את איכות החיים בכפר מעש תחת מסגרת תקציבית מאתגרת — מהאחריות הכלכלית והתשתיות, דרך הביטחון והזכויות בתב"ע ועד חיי הקהילה והתכנון לשנת 2027.</p>
+            <h3>1. אחריות תקציבית ושמירה על הכסף הציבורי</h3>
+            <ul>
+              <li><strong>תקציב מאוזן ובקרה שוטפת:</strong> אושר פה אחד תקציב 2026 מאוזן (1,502,777 ₪ בנספח) תוך מעקב ביצוע רציף (52% ניצול עד יוני).</li>
+              <li><strong>חיסכון במו"מ עם ספקים:</strong> דרישת תוספת של 2,000 ₪ + מע"מ/חודש מצד קבלן החצרנות "ירוק לעד" צומצמה ל-<strong>1,000 ₪ + מע"מ בלבד</strong> — חיסכון של 50% ללא פגיעה בשירות.</li>
+              <li><strong>שוויון והוגנות בגבייה:</strong> השגת ימי מדידה נוספים ויום מרוכז לבירור השגות תושבים מול המועצה, לצד טיפול בחיוב בתים מאוכלסים ללא טופס 4.</li>
+              <li><strong>העלאה מתונה ומדודה ל-2027:</strong> בקשה פה אחד לתוספת חריגה של 1.56 ₪/מ"ר בלבד (ל-16.29 ₪/מ"ר כולל מדד — הבקשה הנמוכה במועצה), שתוסיף כ-78–85 אלף ₪ ברוטו לשנה.</li>
+            </ul>
+            <h3>2. תשתיות, ניקוז, תברואה וחזות הכפר</h3>
+            <ul>
+              <li><strong>ניקוז (אילת פינת השלושה):</strong> חיוב המועצה בביצוע פתרון יסודי ומקיף באמצעות תקציב ייעודי (כתב"ר) במקום פתרון חלקי.</li>
+              <li><strong>מדרכות ותמרורים:</strong> נבחר קבלן והחלו עבודות תיקון במדרכות הכפר, לצד החלפת תמרורים דהויים ועקומים.</li>
+              <li><strong>פיילוט תברואה וחניה (רח' אילת):</strong> העתקת המעצרה, ריכוז פסולת לימי א' ופינוי בימי ב', והפיכת המתחם לחניה לתושבים בשאר השבוע.</li>
+              <li><strong>צריכת מים והשקיה:</strong> הפחתה מבוקרת של השקיית השטחים הציבוריים לחיסכון במים מבלי לפגוע בצמחייה.</li>
+            </ul>
+            <h3>3. ביטחון, זכויות בתב"ע ומבט ל-2027</h3>
+            <ul>
+              <li><strong>ביטחון ואכיפה:</strong> בדיקת כשירות חמ"ל וצח"י, בדיקה להשמשת השער הצהוב, התחייבות עד 25,000 ₪ לשער חקלאי מסיבי, הצבת ניידת שמירה וקידום גיוס פקח יישובי.</li>
+              <li><strong>זכויות בתב"ע ושטחים ציבוריים:</strong> הגנה על עקרון השוויון לכל בעלי הנכסים (כולל משקי עזר), ייעוץ משפטי משותף ומאבק להשבת מגרש הטניס ושטח הספורט לשימוש הקהילה.</li>
+              <li><strong>תוכנית ל-2027:</strong> פיתוח מגרש הספורט, שדרוג אזור הסופר ורחוב האילנות, תכנון נופי לכניסה לכפר, מוזיאון כפר מעש ומערך דוברות לתושבים.</li>
+            </ul>
+          `
+        },
+        {
+          id: 'challenges',
+          shortTitle: 'אתגרים ונקודות לשיפור',
+          badge: 'ניתוח מערכתי 2026',
+          request: 'נתח את האתגרים המרכזיים של הוועד המקומי, זהה חולשות וכשלים בהתנהלות, והמלץ על צעדי שיפור מעשיים.',
+          sources: '6 פרוטוקולים (20.01–06.10.2026) + נספחי תקציב 2026',
+          title: 'ניתוח אתגרי הוועד המקומי כפר מעש, חולשות ונקודות לשיפור (2026)',
+          html: `
+            <p><strong>תמצית מנהלים:</strong> מניתוח הפרוטוקולים עולה תמונה של ועד פעיל ומעורב הפועל בסביבה מרובת חסמים. ארבעת האתגרים המרכזיים הם: משבר התיאום מול ועד האגודה החדש, שחיקה תקציבית, תלות במועצה ואואקום אכיפה, ומתחים קהילתיים.</p>
+            <h3>ארבע זירות האתגר המרכזיות</h3>
+            <ul>
+              <li><strong>1. יחסים ותיאום מול ועד האגודה (קריטי):</strong> מאז מרץ 2026 (ועד האגודה החדש בראשות יאיר קמיר) נעצר קידום הנושאים המשותפים; האגודה קידמה את התב"ע ללא יחידות משקי העזר, הסכם השטחים נתקע בגישור מול מפעיל הבריכה, וסגירת שער התפוז בוטלה.</li>
+              <li><strong>2. שחיקה תקציבית וגמישות פיננסית (חריף):</strong> תקציב 2026 ירד ל-1,502,777 ₪, ההנחות עלו ל-97,239 ₪, תזרים של 102 אש"ח הוצאה מול 117 אש"ח הכנסה (לפני הוצאות משפטיות ותב"ע) מותיר מרווח תמרון זעום.</li>
+              <li><strong>3. תלות במועצה ואכיפה (גבוה):</strong> אין שוטרים זמינים ממשטרת פ"ת, המועמד לפקח יישובי מצא עבודה אחרת, ומחלוקת פנימית במועצה מעכבת את פתרון הניקוז באילת/השלושה.</li>
+              <li><strong>4. מתחים קהילתיים ומחסור במתקנים (רגיש):</strong> משבר בתי הכנסת (פריצה וצווי הרחקה), מחסור במבני ציבור זמינים, האטה בחלק מהשולחנות העגולים וכיסא חבר ועד פנוי במקום מיכל מזרחי.</li>
+            </ul>
+            <h3>חולשות פנימיות ונקודות מומלצות לשיפור</h3>
+            <ul>
+              <li><strong>עיגון מוסדי בכתב (עדיפות מיידית):</strong> מעבר מהבנות בעל-פה לחתימת הסכם מחייב מול האגודה על מכסות יח"ד, שטחים ציבוריים וכללי שימוש במועדון הנוער.</li>
+              <li><strong>משמעת ישיבות ומעקב ביצוע (עדיפות מיידית):</strong> הקצאת זמנים קשיחה לסדר היום (מניעת נשירת סעיפים כפי שקרה ב-28.4), ניהול טבלת מעקב החלטות והפסקת אישורים מהותיים בוואטסאפ.</li>
+              <li><strong>תיאום פנים-ועדי ודוברות (עדיפות גבוהה):</strong> מניעת פערים בתקשורת (כלקח משינוי טקס יום הזיכרון) והקמת ערוץ דוברות קבוע (כולל בחינת שילוב סטודנטים לתקשורת).</li>
+              <li><strong>שקיפות ובקרה תקציבית (עדיפות גבוהה):</strong> פילוח שורות "מינהל כללי" (200,538 ₪) המופיעות כיום כסכום אחד בנספח ושריון רזרבה להוצאות משפטיות/תב"ע.</li>
+            </ul>
+          `
+        },
+        {
+          id: 'topic_summary',
+          shortTitle: 'סיכום פעילות לפי נושאים',
+          badge: 'ינואר–אוקטובר 2026',
+          request: 'סכם את כל פעילות הוועד המקומי בין ינואר לאוקטובר 2026 בחלוקה לנושאים מרכזיים, עם ריכוז מלא של הנתונים הכספיים וההתחייבויות.',
+          sources: '6 פרוטוקולים + נספח תקציב 2026',
+          title: 'סיכום פעילות ועד מקומי כפר מעש לפי נושאים (ינואר–אוקטובר 2026)',
+          html: `
+            <p><strong>תמצית מנהלים:</strong> לאורך עשרת החודשים המתועדים התמקד הוועד בייצוב התקציב השוטף, הנעת העלאה מדודה בארנונת 2027, קידום אכיפה ותשתיות, ניהול משברים קהילתיים והצבת קו מנחה להידברות מול ועד האגודה.</p>
+            <h3>סיכום לפי 5 תחומי ליבה</h3>
+            <ul>
+              <li><strong>תקציב, גבייה ומיסוי:</strong> אישור תקציב 2026 (1,502,777 ₪), ניצול 52% עד יוני, פנייה פה אחד לארנונת 2027 (16.29 ₪/מ"ר) והסדרת השגות סקר מדידות.</li>
+              <li><strong>תב"ע, שטחים ציבוריים ואגודה:</strong> ייעוץ עו"ד ממן (2,500 ₪) ועו"ד ורד מאירוביץ (40,000 ₪ 50/50), מחלוקת על שער התפוז, וגיבוש 5 עוגנים להידברות (תב"ע, שטחים, שערים, בית עלמין ועגלת הקפה).</li>
+              <li><strong>ביטחון ומוכנות לחירום:</strong> ריענון חמ"ל, צח"י וכיתת כוננות, השמשת השער הצהוב, הצבת ניידת שמירה ומאמץ לגיוס פקח (~7,500 ₪/חודש).</li>
+              <li><strong>תשתיות, ניקוז ותברואה:</strong> קידום כתב"ר מיוחד לניקוז אילת/השלושה, תיקון מדרכות ותמרורים, פיילוט תברואה וחניה ברחוב אילת, וחידוש חוזה "ירוק לעד" (+1,000 ₪ + מע"מ).</li>
+              <li><strong>קהילה, נוער ובתי כנסת:</strong> ט"ו בשבט (~7,000 ₪), הפקת לקחים מיום הזיכרון, קליטת המדב"ית עמית שחם, מתווה "ילדים ונוער", קו אדום מול אלימות בבתי הכנסת ומיפוי פרויקטים ל-2027.</li>
+            </ul>
+            <h3>היקף התחייבויות מרכזיות (2026–2027)</h3>
+            <ul>
+              <li>תקציב שנתי מאוזן: <strong>1,502,777 ₪</strong> | הנהלה וכלליות: <strong>326,777 ₪</strong> | שירותים מקומיים: <strong>1,176,000 ₪</strong>.</li>
+              <li>ייצוג משפטי תב"ע (עו"ד מאירוביץ): <strong>40,000 ₪</strong> (50/50) | שער חקלאי מסיבי: <strong>עד 25,000 ₪</strong> | קולטן ניקוז: <strong>~25,000 ₪</strong>.</li>
+            </ul>
+          `
+        },
+        {
+          id: 'activists',
+          shortTitle: 'רשימת פעילים ותרומתם',
+          badge: 'מיפוי חברי ועד ופעילים',
+          request: 'הפק מיפוי של חברי הוועד, בעלות התפקידים והתושבים הפעילים, כולל שיעור נוכחות ותרומתם בדיונים בשנת 2026.',
+          sources: '6 פרוטוקולי ישיבות הוועד (2026)',
+          title: 'רשימת הפעילים בוועד המקומי כפר מעש ותרומתם בדיונים (2026)',
+          html: `
+            <p><strong>הרכב הוועד המלווה את הדיונים:</strong> שישה חברי ועד פעילים, לצד נציגת היישוב במועצה ומזכירת היישוב (וכן צירוף חבר ועד נוסף הנבחן במקום מיכל מזרחי).</p>
+            <h3>חברי הוועד ושיעור נוכחות</h3>
+            <ul>
+              <li><strong>אברהם (אבי) דלאל — יו"ר הוועד (6/6 ישיבות):</strong> קשר מול המועצה והמשטרה, תב"ע ואגודה, ארנונה 2027, בתי כנסת ופרויקטים.</li>
+              <li><strong>אמיר ברזילי — חבר ועד וגזבר (6/6 ישיבות):</strong> תקציב 2026, דוחות ביצוע, תזרים וצו מיסים 2027, תברואה באילת, תב"ע ואגודה, בתי כנסת.</li>
+              <li><strong>הילה גולן — חברת ועד (4/6 ישיבות):</strong> תרבות וטקסים (ט"ו בשבט, יום הזיכרון), סקר תושבים, שולחנות עגולים (קהילה) והסעות חינוך.</li>
+              <li><strong>ענבר גת שחם — חברת ועד (6/6 ישיבות):</strong> נוער ומדב"ית, שולחנות עגולים (ילדים ונוער), מיקוד סקר התושבים.</li>
+              <li><strong>גלעד שפירא — חבר ועד (6/6 ישיבות):</strong> תב"ע והסכמים מול האגודה, בדיקת מועמד לפקח, תכנון נופי לכניסה לכפר ל-2027.</li>
+              <li><strong>עמית כהן — חבר ועד (6/6 ישיבות):</strong> חירום, חמ"ל, צח"י וכיתת כוננות, שולחנות עגולים (נראות הכפר ופינת מחזור).</li>
+            </ul>
+            <h3>בעלות תפקידים ופעילים נוספים</h3>
+            <ul>
+              <li><strong>זהרה צור (נציגת היישוב במועצה):</strong> הפקת טקסים, השוואת ארנונה במועצה, סקר תושבים והצעת שילוב סטודנטים לדוברות.</li>
+              <li><strong>מיכל ראובני (מזכירת היישוב):</strong> תיעוד כל 6 הפרוטוקולים, מעקב שוטף מול המועצה, ספקים ("ירוק לעד"), שערים ומימון פקח.</li>
+              <li><strong>תושבים ופעילים בקהילה:</strong> עדי פרידלנדר, נועם רוף, ליאת פרי ופרידה חנאל (קבוצת ילדים ונוער); אברהם גת (יוזמת מוזיאון כפר מעש); מוטי מאירמן ואהרון לידסקי (אחראי בתי הכנסת); עמית שחם (מדב"ית).</li>
+            </ul>
+          `
+        },
+        {
+          id: 'taba_report',
+          shortTitle: 'תב"ע ופרויקטים בסביבה',
+          badge: 'תמונת מצב תכנונית',
+          request: 'הצג תמונת מצב תכנונית מקיפה של כפר מעש והמרחב הסובב: תב"עות בתוך המושב, פרויקטים מטרופוליניים, התנגדויות ובג"ץ.',
+          sources: 'מינהל התכנון, TabaInfo, מסמכי מועצה דרום השרון ופרסומי 2026',
+          title: 'תמונת מצב תכנונית של כפר מעש והמרחב הסובב: תב״עות, תשתיות ומוקדי חיכוך',
+          html: `
+            <p><strong>תמצית תכנונית (שלהי 2026):</strong> כפר מעש (~862 תושבים) ניצב במאבק מתמשך בין תכנון פנים-יישובי מבוקר בנחלות לבין לחצי עיור ותשתיות מטרופוליניים מכיוון גני תקווה, פתח תקווה ומוסדות התכנון הארציים.</p>
+            <h3>1. תכניות בתחומי כפר מעש</h3>
+            <ul>
+              <li><strong>תכנית מתאר כפר מעש — שד/100/1060 (417-0781617):</strong> 662.279 דונם, סמכות מחוזית מרכז. תוספת של <strong>105 יח"ד</strong> (יחידה שלישית בנחלות) וזכויות מסחר במבני ציבור. סטטוס (10/2026): <strong>"במילוי תנאים להפקדה"</strong>.</li>
+              <li><strong>תכנית נקודתית נחלה 124 — שד/מק/32/1060 (417-1336734):</strong> פיצול מגרש מגורים ברחוב האילנות 27 (ללא תוספת יח"ד) — בשלב <strong>"הפקדה להתנגדויות/השגות"</strong>.</li>
+              <li><strong>תכנית מתאר כוללנית דרום השרון (417-0522607):</strong> 96,278 דונם — שימור המרחב הכפרי והחקלאי (בשלב החלטה בדיון).</li>
+            </ul>
+            <h3>2. פרויקטים משפיעים בסביבה ומוקדי חיכוך</h3>
+            <ul>
+              <li><strong>אנ"מ אונו (2,500 דונם):</strong> הוראות התכנית מאפשרות עד 15% "אזור פיתוח עירוני" (~3,000 יח"ד בבנייה רוויה בסמוך לכפר מעש). נרשמו 223 מתנגדים (דרום השרון, כפר מעש, גני תקווה, סביון ופ"ת), וכעת תלויה ועומדת עתירה לבג"ץ (<strong>בג"ץ 64458-03-25</strong>).</li>
+              <li><strong>כביש התקווה (כביש 082):</strong> ציר עורקי מתוכנן מפ"ת דרך גני תקווה לכיוון כפר מעש ו-471; מתעכב מזה שנים ובעבר יצר עימות חריף ("כביש המריבה") מול גני תקווה.</li>
+              <li><strong>תת"ל 120 (מסוף גת רימון) וסירקין/מטרו M2-M3:</strong> מסוף תחבורה ציבורית מאושר בוות"ל מצפון לכביש 471, לצד בינוי ענק במחנה סירקין המגביר עומסים בצירים האזוריים.</li>
+            </ul>
+          `
+        }
+      ];
+
+      state.activeReport = 'achievements';
+
+      function renderReports() {
+        const grid = el('report-selector-grid');
+        grid.innerHTML = REPORTS_DATA.map(r => `
+          <button type="button" class="report-selector-btn ${r.id === state.activeReport ? 'active' : ''}" data-rep="${r.id}">
+            <span style="font-weight:800; font-size:1.02rem;">${r.shortTitle}</span>
+            <span class="pill pill-blue" style="align-self:flex-start;">${r.badge}</span>
+          </button>
+        `).join('');
+
+        grid.querySelectorAll('.report-selector-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.activeReport = b.dataset.rep;
+            renderReports();
+          });
+        });
+
+        const cur = REPORTS_DATA.find(r => r.id === state.activeReport);
+        el('report-viewer-area').innerHTML = `
+          <div class="report-request-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+              <strong style="color:var(--primary); font-size:1.02rem;">💬 הבקשה שהופנתה למערכת:</strong>
+              <span class="pill pill-blue">מקורות: ${cur.sources}</span>
+            </div>
+            <p style="margin:0; font-size:1.08rem; font-weight:700;">"${cur.request}"</p>
+          </div>
+          <div class="report-result-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+              <h2 style="margin:0; font-size:1.3rem;">📄 התוצאה: ${cur.title}</h2>
+              <button type="button" class="btn" onclick="window.print()">🖨️ הדפס דוח זה</button>
+            </div>
+            ${cur.html}
+          </div>
+        `;
+      }
+
+      // --- INIT ---
+      renderMonths();
+      renderPresetChips();
+      showAnswerCard(PRESET_QA[0].q, PRESET_QA[0].answer, PRESET_QA[0].source, PRESET_QA[0].docId);
+      renderReports();
+      renderDomains();
+      renderBudget();
+      renderProtocols();
+      renderPlaybooks();
+    })();
+  </script>
+</body>
+</html>
