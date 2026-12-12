@@ -147,7 +147,7 @@ Directly mapped to [`ממשל, רגולציה ומידע ביישובים ווע
 ### 5.2 Privacy Protection Law Amendment 13 (Aug 2025) & Security Regulations (2017)
 - **Public Body Defaults (`local_committee`, `small_council`):**
   - Automatically classified as **Medium Security Level (`medium`)** — cannot downgrade to `basic` even with `<=10` users.
-  - Mandatory **DPO Contact** fields in Tenant Compliance Profile (supports external / regional-cluster shared DPO).
+  - Mandatory **DPO Contact** fields in Tenant Compliance Profile (supports external / regional-cluster shared DPO, CISO, and CIO advisory/risk-survey templates, alongside free PPA `gov.il` database definition & security policy templates).
   - **Access & Export Audit Log (`audit_logs`):** Every document view, download, search, report export, and role change is logged in System DB with `{tenant_id, user_id, action, drive_file_id, ip_hash, timestamp}` — strictly zero document content.
   - **Immediate Breach Escalation Workflow:** System Admin & Tenant Admin console includes a one-click **"Security Incident / PPA Immediate Report Checklist"** aligned with Israeli law (immediate reporting, *not* GDPR 72h).
 - **Private Entities (`cooperative_association`, `amuta`, `house_committee`):**
@@ -178,5 +178,5 @@ Directly mapped to [`ממשל, רגולציה ומידע ביישובים ווע
 - Any finding triggers a clear **Compliance Warning Banner** requiring explicit redaction or override (with audit log). Routine financial digests default to **aggregate-only figures**.
 
 ### 5.6 Digital Accessibility (IS 5568 AA / WCAG 2.0) & Cyber Readiness
-- **IS 5568 AA:** Semantic landmarks, keyboard-only navigation, `>=4.5:1` contrast, `>=44px` touch targets, RTL-safe ARIA attributes, Tenant Accessibility Statement + Coordinator contact in footer, and accessible tagged PDF / Google Docs exports.
-- **Cyber Readiness:** Passwordless Email OTP (6-digit, hashed, 10-min TTL, IP/email rate-limited) + optional **TOTP MFA** (recommended/enforced for Tenant Admins & Medium-level public bodies); built-in **SPF/DKIM/DMARC DNS health checker** for the tenant's outgoing email domain; "Read & Sign" security awareness acknowledgment log.
+- **IS 5568 AA:** Semantic landmarks, keyboard-only navigation, `>=4.5:1` contrast, `>=44px` touch targets, RTL-safe ARIA attributes, Tenant Accessibility Statement + Coordinator contact in footer, and accessible tagged PDF / Google Docs exports (for public resident websites, committees can also link/host under the Regional Council's free **MuniSites** sub-site infrastructure).
+- **Cyber Readiness:** Passwordless Email OTP (6-digit, hashed, 10-min TTL, IP/email rate-limited) + optional **TOTP MFA** (recommended/enforced for Tenant Admins & Medium-level public bodies); built-in **SPF/DKIM/DMARC DNS health checker** for the tenant's outgoing email domain; "Read & Sign" security awareness acknowledgment log; optional integration of committee domain/mail assets into the Regional Council's **Municipal SOC** (National Cyber Directorate / Ministry of Interior).

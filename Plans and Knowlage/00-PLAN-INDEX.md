@@ -30,7 +30,7 @@ Every implementation PR or milestone **must** update:
 | **[05-roadmap-and-status.md](./05-roadmap-and-status.md)** | Synchronized MVP-1 → MVP-4 roadmap + live Implementation Status Ledger mapped to code & tests | Every feature PR |
 | **[06-creative-backlog.md](./06-creative-backlog.md)** | Creative feature ideas, differentiators, and backlog prioritization | Continuously |
 | **[07-google-consumer-terms-vs-israeli-law.md](./07-google-consumer-terms-vs-israeli-law.md)** | Google consumer Terms of Service vs. Israeli legal requirements (local committees, house committees, small nonprofits) & BYO-Google compliance gaps | Reference knowledge base |
-| **[08-licensing-cost-profiles-and-alternatives.md](./08-licensing-cost-profiles-and-alternatives.md)** | External licensing costs (Workspace, Gemini BYOK, domain/extras), 4 committee usage profiles, cost-saving levers & alternative providers | Reference knowledge base |
+| **[08-licensing-cost-profiles-and-alternatives.md](./08-licensing-cost-profiles-and-alternatives.md)** | External licensing costs (Workspace, Gemini BYOK, domain/extras), 4 committee usage profiles, cost-saving levers, alternative providers, & regional/public support channels (`MuniSites`, `SOC`, `Mashkal`, Regional Clusters, `Meshek` service bureaus) | Reference knowledge base |
 | **[ממשל, רגולציה ומידע ביישובים וועדים.md](./ממשל,%20רגולציה%20ומידע%20ביישובים%20וועדים.md)** | Foundational legal, regulatory, market, privacy (Amendment 13), and governance research report (Dec 2026) | Reference knowledge base |
 
 ### External Reference Prototypes in This Repository
