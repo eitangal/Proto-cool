@@ -1,6 +1,6 @@
 # 05 — Synchronized Multi-Step Roadmap & Implementation Status Ledger
 
-> **Doc Status:** `Implemented (Phase 0)` | **Last Synced With Code:** `2026-12-10`  
+> **Doc Status:** `Implemented (Phase 0)` | **Last Synced With Code:** `2026-12-12`  
 > **Status Legend:** `Not Started` · `In Progress` · `Implemented` · `Verified`
 
 ---
@@ -15,6 +15,7 @@ Before starting MVP-1, here is the exact state of existing code in `/Users/eitan
 | **Extraction & RAG** | `backend/app/services/extractor.py`, `classifier.py`, `rag.py`, `generator.py`, `llm.py` | PDF/DOCX/MD extraction, ChromaDB local vector store, `google-genai` (`gemini-2.5-flash` default) | Upgrade `llm.py` to `gemini-4-hydrogen` + `gemini-embedding-2` with per-tenant BYOK key injection; replace local ChromaDB with ephemeral RAM index backed by Tenant Drive `_system_index/index_bundle.db`. |
 | **Frontend Shell** | `frontend/src/components/AppShell.tsx`, `lib/api.ts`, `lib/i18n.tsx` | Next.js 16 + Tailwind v4 + React 19 + Hebrew/English `i18n` | Extend into 3 role-gated route groups (`/sys`, `/admin`, `/app`), adopting the `kfar_maas_committee_os.html` visual language & IS 5568 AA semantics. |
 | **Visual Prototype** | `תוצרים/kfar_maas_committee_os.html` | Static interactive HTML prototype with real Kfar Maas 2026 data | Use as visual & UX blueprint for `/app` (MVP-2) and seed pilot data for Kfar Maas tenant. |
+| **Persona HTML Prototypes** | `תוצרים/prototypes/{index,login_portal,system_admin_console,tenant_admin_console,tenant_user_app}.html` | Self-contained interactive HTML prototypes covering `/login`, `/sys`, `/admin`, and `/app` (Desktop & Mobile) with RTL/LTR, Light/Dark, Dual-Hat, and IS 5568 AA | Use as visual & interaction reference across MVP-1 through MVP-4 Next.js implementation. |
 
 ---
 
@@ -86,7 +87,7 @@ flowchart LR
 
 | Phase | Total Items | Not Started | In Progress | Implemented | Verified |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Phase 0 (Blueprint)** | 7 docs | 0 | 0 | 0 | 7 |
+| **Phase 0 (Blueprint & Prototypes)** | 7 docs + 5 prototypes | 0 | 0 | 0 | 12 |
 | **MVP-1 (Connect & Ask)** | 7 tracks | 7 | 0 | 0 | 0 |
 | **MVP-2 (Committee OS & Skills)** | 4 tracks | 4 | 0 | 0 | 0 |
 | **MVP-3 (Gmail & Mobile Loop)** | 4 tracks | 4 | 0 | 0 | 0 |

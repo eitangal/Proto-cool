@@ -1,7 +1,7 @@
 # Proto-cool / CommitteeOS — Living Architecture & Plan Index
 
 > **Status:** `Phase 0 — Blueprint Complete` | **Next Milestone:** `MVP-1: Connect & Ask`  
-> **Last Updated:** 2026-12-10  
+> **Last Updated:** 2026-12-12  
 > **Primary Knowledge Root:** `Plans and Knowlage/`
 
 ---
@@ -33,6 +33,11 @@ Every implementation PR or milestone **must** update:
 
 ### External Reference Prototypes in This Repository
 - **CommitteeOS Interactive Prototype:** [`../תוצרים/kfar_maas_committee_os.html`](../תוצרים/kfar_maas_committee_os.html)
+- **Interactive Persona Prototype Suite (Hub):** [`../תוצרים/prototypes/index.html`](../תוצרים/prototypes/index.html)
+  - **Login Portal (`/login`):** [`../תוצרים/prototypes/login_portal.html`](../תוצרים/prototypes/login_portal.html)
+  - **System Admin Console (`/sys`):** [`../תוצרים/prototypes/system_admin_console.html`](../תוצרים/prototypes/system_admin_console.html)
+  - **Tenant Admin Console (`/admin`):** [`../תוצרים/prototypes/tenant_admin_console.html`](../תוצרים/prototypes/tenant_admin_console.html)
+  - **Tenant User App — Desktop & Mobile (`/app`):** [`../תוצרים/prototypes/tenant_user_app.html`](../תוצרים/prototypes/tenant_user_app.html)
 - **Pilot Source Protocols (Kfar Maas 2026):** [`../מקורות לניתוח/`](../מקורות%20לניתוח/)
 - **Existing Single-Tenant Prototype Codebase:** [`../backend/`](../backend/) (FastAPI) & [`../frontend/`](../frontend/) (Next.js 16)
 
@@ -55,7 +60,7 @@ Every implementation PR or milestone **must** update:
 
 | Phase | Name | Status | Summary |
 | :--- | :--- | :--- | :--- |
-| **Phase 0** | Living Blueprint & Architecture | `Verified` | All 7 living specification documents created and link-verified in `Plans and Knowlage/` |
+| **Phase 0** | Living Blueprint & Architecture | `Verified` | All 7 living specification documents created and link-verified in `Plans and Knowlage/` + 5 interactive persona HTML prototypes in `תוצרים/prototypes/` |
 | **MVP-1** | Connect & Ask | `Not Started` | Multi-tenant core, Google OAuth (Drive + Gmail), BYOK Gemini, Email OTP login, direct upload to Tenant Drive, RAG Q&A |
 | **MVP-2** | Committee OS & Skills Engine | `Not Started` | Versioned System Skill Packs + Tenant Custom Skills, Domain/Closed-Door RBAC, full CommitteeOS dashboard & Reports by Request |
 | **MVP-3** | Gmail Automation & Mobile Loop | `Not Started` | Inbound Gmail archive rules, Outbound notification/report mailbox, Anti-Defamation pre-send guardrail, Mobile field reporting |

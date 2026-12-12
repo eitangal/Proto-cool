@@ -1,6 +1,6 @@
 # 04 — Responsive UI/UX Specification (3 Consoles + IS 5568 AA)
 
-> **Doc Status:** `Implemented (Phase 0)` | **Related:** [01-vision-personas-and-scenarios.md](./01-vision-personas-and-scenarios.md) · [`../תוצרים/kfar_maas_committee_os.html`](../תוצרים/kfar_maas_committee_os.html)
+> **Doc Status:** `Implemented (Phase 0)` | **Related:** [01-vision-personas-and-scenarios.md](./01-vision-personas-and-scenarios.md) · [`../תוצרים/kfar_maas_committee_os.html`](../תוצרים/kfar_maas_committee_os.html) · [Persona Prototypes Hub](../תוצרים/prototypes/index.html)
 
 ---
 
@@ -55,6 +55,17 @@ flowchart TD
     LOGIN --> TA
     LOGIN --> TU
 ```
+
+### Interactive HTML Prototypes (Zero-Dependency Offline Review)
+All 5 self-contained prototypes in `../תוצרים/prototypes/` implement Hebrew RTL / English LTR switching, Light / Dark themes, and IS 5568 (WCAG 2.0 AA) accessibility guidelines with zero external dependencies:
+
+| Prototype File | Target Route | Key Demonstrated Flows |
+| :--- | :--- | :--- |
+| [`index.html`](../תוצרים/prototypes/index.html) | `/` | Persona entry hub linking Login, System Admin, Tenant Admin, and Tenant User (Desktop & Mobile) prototypes + legacy Phase 0 reference |
+| [`login_portal.html`](../תוצרים/prototypes/login_portal.html) | `/login` | Passwordless Email OTP login, System Admin OAuth/MFA entry, and Dual-Hat legal entity selection |
+| [`system_admin_console.html`](../תוצרים/prototypes/system_admin_console.html) | `/sys` | Multi-tenant directory, 3-step tenant onboarding wizard, Skill Pack Studio, non-PII telemetry under Zero-Content Lock, and Reg. 15 compliance |
+| [`tenant_admin_console.html`](../תוצרים/prototypes/tenant_admin_console.html) | `/admin` | Google Drive/Gmail & Gemini BYOK connections, Closed-Door RBAC, Gmail routing rules, Tenant Custom Skills, and Amendment 13 compliance profile |
+| [`tenant_user_app.html`](../תוצרים/prototypes/tenant_user_app.html) | `/app` (Desktop & Mobile) | Dual-Hat entity switcher, role-based access previews, RAG archive Q&A, Reports by Request with Anti-Defamation guardrails, direct Drive upload, and mobile field reporting |
 
 ---
 
